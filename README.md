@@ -5,145 +5,142 @@
 <br/>
 
 # 🛡️ TriGuard VScreen
-### Chạy & Giữ Đồng Thời **3 Ứng Dụng / Game** Trên **3 Màn Hình Ảo Độc Lập** — Không Cần Root!
-
-*Run and keep **3 Android apps/games simultaneously in active TOP state** on **3 independent Virtual Displays** — 100% No-Root.*
+### Run & Keep **3 Android Apps / Games Alive Simultaneously** on **3 Independent Virtual Displays** — Zero Root Required
 
 <p>
   <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">
-    <img src="https://img.shields.io/github/v/release/mahirushinna/TriGuard-VScreen?style=for-the-badge&color=10B981&label=T%E1%BA%A3i%20APK" alt="Latest Release"/>
+    <img src="https://img.shields.io/github/v/release/mahirushinna/TriGuard-VScreen?style=for-the-badge&color=10B981&label=Download%20APK" alt="Latest Release"/>
   </a>
   <img src="https://img.shields.io/badge/Android-8.0%20%E2%80%93%2016-38BDF8?style=for-the-badge&logo=android&logoColor=white" alt="Android 8-16"/>
-  <img src="https://img.shields.io/badge/Root-Kh%C3%B4ng%20C%E1%BA%A7n-0EA5E9?style=for-the-badge" alt="No Root"/>
+  <img src="https://img.shields.io/badge/Root-Not%20Required-0EA5E9?style=for-the-badge" alt="No Root"/>
   <img src="https://img.shields.io/badge/Shizuku%20%2F%20ADB-UID%202000-F59E0B?style=for-the-badge" alt="Shizuku ADB"/>
-  <img src="https://img.shields.io/badge/APK%20Size-~90%20KB-6366F1?style=for-the-badge" alt="90 KB"/>
+  <img src="https://img.shields.io/badge/Languages-English%20%7C%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-8B5CF6?style=for-the-badge" alt="Bilingual"/>
   <img src="https://img.shields.io/badge/Build-R8%20%2B%20Encrypted-DC2626?style=for-the-badge" alt="Hardened Build"/>
 </p>
 
 <h3>
-  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Tải Xuống TriGuard VScreen v2.0.0 (.APK)</a> 👈
+  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.1.0 (.APK)</a> 👈
 </h3>
 
 </div>
 
 ---
 
-## ✨ Tại sao nên dùng TriGuard VScreen?
+## ✨ Why TriGuard VScreen?
 
-Trên Android, khi bạn chuyển sang app khác hoặc tắt màn hình, hệ thống (LMK / Doze / Battery Killer / HyperOS / MIUI / OneUI) sẽ nhanh chóng đưa game/app xuống nền (`BG` / `CACHED`) rồi **tự động tắt (kill)** để giải phóng RAM.
+On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switching away from a game or locking your phone immediately demotes the app to background (`BG` / `CACHED`) where Android's Low Memory Killer (LMK), Doze mode, and OEM battery managers aggressively **kill it**.
 
-**TriGuard VScreen** giải quyết triệt để vấn đề này mà **KHÔNG CẦN ROOT** bằng cách tạo **3 Virtual Display (màn hình ảo) độc lập ở mức hệ thống (UID 2000)** thông qua **Shizuku** hoặc **ADB**, giúp **cả 3 ứng dụng cùng ở trạng thái `TOP / RESUMED` song song**, kết hợp **Wake Lock bất tử** và **Watchdog tự hồi sinh**.
+**TriGuard VScreen** solves this **without Root** by spinning up **3 independent system-level Virtual Displays (UID 2000)** via **Shizuku** or **ADB**, keeping **all 3 selected apps/games in active `TOP / RESUMED` multi-resume state simultaneously**, reinforced by an **Immortal WakeLock** and an automatic **PID/OOM Watchdog**.
 
-| Tiêu chí | Chạy nền thường | Màn hình ảo đơn (1 app) | 🛡️ **TriGuard VScreen (3x VScreen)** |
+| Feature | Standard Background | Single Virtual Display | 🛡️ **TriGuard VScreen (3x VScreen)** |
 | :--- | :---: | :---: | :---: |
-| Không cần Root máy | ✅ | ✅ | ✅ |
-| Số app giữ `TOP` đồng thời | 1 (màn chính) | 1 | **3 ứng dụng độc lập cùng lúc** |
-| Thoát ra màn chính vẫn giữ game chạy | ❌ | ✅ | ✅ |
-| Xem trực tiếp & chạm/vuốt/gõ chữ trong màn ảo | ❌ | ✅ | ✅ (**Chuyển nhanh Màn #1 / #2 / #3**) |
-| Thanh thông báo Wake Lock + thông báo riêng từng màn | ❌ | 1 thông báo | **1 Wake Lock + N thông báo theo số màn bật** |
-| Tự phục hồi nếu game bị văng/kill | ❌ | Hạn chế | ✅ (**Watchdog theo dõi PID & OOM liên tục**) |
-| Chống Doze / App Standby / Phantom Process Killer | ❌ | ❌ | ✅ (**Tự áp dụng toàn bộ**) |
-| Dung lượng APK | — | 5–30 MB | **Siêu nhẹ ~90 KB** |
+| No Root Required | ✅ | ✅ | ✅ |
+| Apps kept in active `TOP` state simultaneously | 1 (physical screen) | 1 | **3 independent apps at once** |
+| Keeps running after leaving viewer or locking screen | ❌ | ✅ | ✅ |
+| Live interactive viewer (Tap, Swipe, Text, Switch) | ❌ | ✅ | ✅ (**Instant switch #1 / #2 / #3**) |
+| Notification bar WakeLock + per-screen notifications | ❌ | 1 notification | **1 WakeLock + N per active screen** |
+| Automatic recovery if an app crashes or gets killed | ❌ | Limited | ✅ (**Continuous PID & OOM Watchdog**) |
+| Doze / AppOps / Standby Bucket / Phantom Process fix | ❌ | ❌ | ✅ (**All applied automatically**) |
+| Built-in Language Support | — | Single | **Full English & Tiếng Việt** |
 
 ---
 
-## 🚀 Tính năng nổi bật (v2.0.0)
+## 🚀 Key Features (v2.1.0)
 
-### 1. 🖥️ 3 Màn Hình Ảo Độc Lập & Tương Tác Trực Tiếp
-- Tạo tối đa **3 màn hình ảo riêng biệt** (`Display #ID` tách rời cho Slot 1, Slot 2, Slot 3) tương thích **Android 8 đến Android 16** (tự hạ tầng cờ thông minh 5 cấp từ `T1-Full14+` → `T5-Minimal`, vượt lỗi `ADD_TRUSTED_DISPLAY` trên Android 15/16).
-- **Trình xem toàn màn hình trực quan**:
-  - Thanh chuyển nhanh **Màn #1 / Màn #2 / Màn #3** ngay trên đầu.
-  - Hỗ trợ **Chạm (Tap)**, **Vuốt/Cuộn (Swipe)** chuẩn tỷ lệ khung hình, **Nhập văn bản + Enter** trực tiếp vào ô đang chọn.
-  - 4 phím điều khiển nhanh: **Quay lại (`Back`)** · **Ứng dụng (mở/đổi app ngay trên màn ảo)** · **Sang màn hình của tôi (`Display #0`)** · **Dừng riêng màn đó**.
-  - **Tiết kiệm pin thông minh**: chỉ stream ảnh trực tiếp (~4.5 FPS) khi bạn đang mở xem; khi bấm `←` hoặc Home thoát ra ngoài, luồng ảnh tự dừng hoàn toàn trong khi **cả 3 màn ảo và game vẫn chạy nền bình thường**.
+### 1. 🌐 Full Bilingual UI (English & Tiếng Việt)
+- Prompts you to choose **English** or **Tiếng Việt** cleanly on first launch.
+- Switch between **English** and **Tiếng Việt** anytime with 1 tap from the top bar — updates both the UI and persistent notifications immediately.
 
-### 2. 🔔 Hệ Thống Thông Báo & Wake Lock Bất Tử
-- **Thông báo tổng Wake Lock**: hiển thị số màn ảo đang hoạt động + trạng thái `(đang giữ wake lock)`, có sẵn nút **Bật/Tắt Wake Lock** và **Dừng tất cả** ngay trên thanh thông báo.
-- **Thông báo riêng cho từng màn ảo**: bật bao nhiêu màn ảo thì có đúng bấy nhiêu thông báo riêng (`Màn hình ảo #1`, `#2`, `#3`). Chạm vào thông báo nào sẽ mở thẳng màn ảo đó, hoặc bấm **Dừng màn #N** độc lập.
-- **Khóa Wake Lock (`PARTIAL_WAKE_LOCK` + `WifiLock` + Daemon Lock-In)**: khi bật Wake Lock, mọi màn hình ảo đang chạy **sẽ không tự tắt** và chạy liên tục kể cả khi tắt màn hình chính, cho tới khi chính bạn bấm **Dừng**.
+### 2. 🖥️ 3 Independent Interactive Virtual Displays
+- Creates up to **3 separate Virtual Displays** (`Display #ID` per slot) with a 5-tier adaptive flag engine (`T1-Full14+` → `T5-Minimal`) for broad compatibility across **Android 8 through Android 16** (including strict Android 15/16 `ADD_TRUSTED_DISPLAY` handling).
+- **Fullscreen Interactive Viewer**:
+  - Instant top tab switcher for **Screen #1 / Screen #2 / Screen #3**.
+  - Aspect-accurate **Tap** and **Swipe/Scroll** gesture injection.
+  - Direct **Text Input + Enter** bar for typing into focused fields inside games/apps.
+  - Quick navigation controls: **Back** · **Apps (launch/switch app directly on that virtual screen)** · **To My Screen (move app to Display #0)** · **Stop (per-screen stop)**.
+  - **Smart Battery Saver**: streams live frames (~4.5 FPS) only while you are viewing; pressing Back or Home stops frame encoding completely while **all 3 virtual displays and games stay running in the background**.
 
-### 3. 🛡️ Đa Tầng Giữ Nền Toàn Diện (All-in-One No-Root)
-- **Shizuku 1 chạm** (tích hợp chuẩn `API_V23` / `V3_SUPPORT`, bấm là gọi thẳng hộp thoại cấp quyền Shizuku).
-- **ADB 1 dòng lệnh** (dùng được ngay cả khi máy không cài Shizuku, hỗ trợ cả Wireless ADB).
-- **Watchdog tự phục hồi**: kiểm tra `PID`, `oom_score_adj` và `ResumedActivity` mỗi 3–15s; tự khởi chạy lại game lên đúng `Display #ID` nếu bị hệ thống kill.
-- **Whitelist hệ thống tự động**: `cmd deviceidle whitelist`, `appops RUN_IN_BACKGROUND / RUN_ANY_IN_BACKGROUND / WAKE_LOCK allow`, `am set-standby-bucket active`, và chống **Phantom Process Killer** (Android 12+).
-- **Daemon độc lập (`nohup`)**: 3 màn hình ảo tiếp tục sống ngay cả khi bạn vuốt đóng ứng dụng TriGuard.
-- **Tầng dự phòng cục bộ**: `ForegroundService (specialUse)` + `Local 3x Presentation VD` + `MediaProjection VScreen` + `Mini Overlay nổi` + `Accessibility Watchdog` + tự khởi chạy lại sau Reboot (`BOOT_COMPLETED`).
+### 3. 🔔 Per-Screen Notifications & Immortal WakeLock
+- **Master WakeLock Notification**: displays active virtual screen count and `(holding wake lock)` status, with instant **Enable/Disable Wake Lock** and **Stop All** actions directly from the notification shade.
+- **1 Dedicated Notification Per Active Virtual Display**: run 1 screen → 1 screen notification; run 2 → 2 notifications; run all 3 → 3 individual notifications (`Virtual Screen #1`, `#2`, `#3`). Tap any notification to jump straight into that live screen, or stop it independently.
+- **Immortal WakeLock Lock-In (`PARTIAL_WAKE_LOCK` + `WifiLock` + Daemon Lock-In)**: while Wake Lock is enabled, all active virtual displays stay alive continuously even with your physical screen off, until you explicitly tap **Stop**.
+
+### 4. 🛡️ Complete No-Root Anti-Kill Stack
+- **One-Tap Shizuku Integration** (full `API_V23` + `V3_SUPPORT` compliance with automatic permission prompt).
+- **One-Command ADB Fallback** (works identically without Shizuku via PC ADB or Wireless ADB).
+- **PID & OOM Watchdog**: monitors process health every 3–15s and automatically relaunches any killed or backgrounded app back onto its dedicated `Display #ID`.
+- **Automatic System Exemptions**: `cmd deviceidle whitelist`, `appops RUN_IN_BACKGROUND / RUN_ANY_IN_BACKGROUND / WAKE_LOCK allow`, `am set-standby-bucket active`, and **Android 12+ Phantom Process Killer** mitigation.
+- **Detached Daemon (`nohup`)**: keeps all 3 virtual screens running even if you swipe TriGuard from Recents.
+- **Local Fallback Layers**: `ForegroundService (specialUse)`, Local 3x Presentation VirtualDisplays, MediaProjection fallback, draggable Floating Status Pill overlay, optional Accessibility Watchdog, and `BOOT_COMPLETED` auto-restore.
 
 ---
 
-## 🧠 Kiến Trúc Hoạt Động
+## 🧠 Architecture
 
 ```mermaid
 flowchart LR
-    UI["TriGuard UI & VirtualScreen Viewer"] -->|"Loopback TCP 127.0.0.1:47291"| D["VirtualDisplay Daemon (UID 2000 · Shizuku / ADB)"]
-    FGS["GuardForegroundService (WakeLock + WifiLock + Per-Slot Notifications)"] --> D
-    D --> VD1["VirtualDisplay #1 → App/Game 1 (TOP)"]
-    D --> VD2["VirtualDisplay #2 → App/Game 2 (TOP)"]
-    D --> VD3["VirtualDisplay #3 → App/Game 3 (TOP)"]
+    UI["TriGuard Dashboard & Fullscreen VirtualScreen Viewer"] -->|"Loopback TCP 127.0.0.1:47291"| D["VirtualDisplay Daemon (UID 2000 · Shizuku / ADB)"]
+    FGS["GuardForegroundService (WakeLock + WifiLock + Per-Screen Notifications)"] --> D
+    D --> VD1["VirtualDisplay #1 → App / Game 1 (TOP)"]
+    D --> VD2["VirtualDisplay #2 → App / Game 2 (TOP)"]
+    D --> VD3["VirtualDisplay #3 → App / Game 3 (TOP)"]
     D -->|"Watchdog PID/OOM + Whitelist"| W["Auto-Recover & Anti-Kill"]
 ```
 
 ---
 
-## 📲 Hướng Dẫn Cài Đặt & Sử Dụng Nhanh
+## 📲 Quick Start Guide
 
-### Bước 1: Tải & cài đặt APK
-1. Tải file **`TriGuard-VScreen-v2.0.0.apk`** tại mục [**Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
-2. Cài đặt file APK trên điện thoại Android (8.0 trở lên).
+### Step 1: Install the APK
+1. Download **`TriGuard-VScreen-v2.1.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
+2. Install on your Android device (Android 8.0 – 16) and select **English** or **Tiếng Việt** on launch.
 
-### Bước 2: Cấp quyền cơ bản (1 chạm trên thanh chip đầu ứng dụng)
-1. **Cấp quyền Shizuku** *(khuyên dùng)*:
-   - Mở app **Shizuku** → khởi động dịch vụ bằng *Gỡ lỗi không dây (Wireless Debugging)*.
-   - Quay lại **TriGuard VScreen** → bấm **CẤP QUYỀN SHIZUKU NGAY** → chọn **Cho phép**.
-2. Bấm **Tắt tối ưu pin (Pin/Doze)** và **Cấp thông báo**.
+### Step 2: Grant Core Permissions (1-Tap Top Chips)
+1. **Grant Shizuku** *(recommended)*:
+   - Start **Shizuku** via *Wireless Debugging*.
+   - Return to **TriGuard VScreen** → tap **GRANT SHIZUKU PERMISSION NOW** → select **Allow**.
+2. Tap **Ignore Battery** and **Allow Notif** on the top status chip bar.
 
-> **Không dùng Shizuku?** Kéo xuống thẻ **Kích hoạt bằng ADB** ngay trong app, bấm **Copy lệnh ADB** và chạy 1 lần qua PC hoặc Wireless ADB rồi bấm **Kiểm tra Daemon** — tính năng 3 màn hình ảo hoạt động giống hệt 100%!
+> **Don't use Shizuku?** Scroll to the **ADB One-Command Setup** card inside the app, tap **Copy ADB Command**, run it once via PC or Wireless ADB, then tap **Test Daemon** for the exact same 3x Virtual Display engine!
 
-### Bước 3: Chọn 3 ứng dụng & Bật màn hình ảo
-1. Chọn tối đa **3 ứng dụng/game** vào **Màn ảo #1**, **Màn ảo #2**, **Màn ảo #3**.
-2. Bấm **BẬT 3 MÀN HÌNH ẢO** (hoặc bật lẻ từng màn bằng nút **Mở màn hình ảo #1/#2/#3**).
-3. Đảm bảo **Wake Lock** đang bật → bạn có thể bấm `←` hoặc về màn hình chính dùng việc khác, cả 3 game vẫn chạy ngầm bền bỉ và hiển thị thông báo riêng trên thanh trạng thái!
+### Step 3: Pick 3 Apps & Launch
+1. Assign up to **3 apps/games** to **VScreen #1**, **VScreen #2**, and **VScreen #3**.
+2. Tap **START 3 VIRTUAL DISPLAYS** (or launch any screen individually with **Open Screen #1/#2/#3**).
+3. Keep **Wake Lock** enabled — you can freely leave the viewer or turn off your physical screen while all 3 apps stay alive with individual notifications.
 
 ---
 
-## 🔒 Bảo Mật & Toàn Vẹn Bản Phát Hành
+## 🔒 Release Security & Integrity
 
-Bản phát hành APK chính thức được bảo vệ đa lớp nhằm chống chỉnh sửa / đóng gói lại trái phép:
-- **R8 Full-Mode Aggressive Obfuscation & Shrinking** (repackage + overload + stripping toàn bộ debug metadata).
-- **Compile-Time 256-bit String Encryption** (mã hóa chuỗi nội bộ bằng khóa sinh ngẫu nhiên riêng cho từng bản build).
-- **Runtime Certificate Integrity Guard** (từ chối chạy nếu APK bị giải nén và ký lại bằng chữ ký giả mạo).
-- Ký chuẩn **APK Signature Scheme v2 + v3** với `resources.arsc` không nén & căn lề 4-byte chuẩn Android 11–16.
+Official release binaries are hardened against tampering and unauthorized repackaging:
+- **R8 Full-Mode Aggressive Obfuscation & Shrinking** (class repackaging, aggressive overloading, complete debug metadata stripping).
+- **Compile-Time 256-Bit String Encryption** (unique random key generated per release build).
+- **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
+- Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Xác minh chữ ký chính thức (`v2.0.0`)
+### Official Verification (`v2.1.0`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `324641a804f5b28e4b59a49f60544f380c6be29d90da9217b9097056e91d72a0`
+- **APK SHA-256:** `e7486b08bde027b6cb426862d2b9e798c3da861986c0c699a23710b9c4f72d26`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---
 
-## ❓ Câu Hỏi Thường Gặp (FAQ)
+## ❓ Frequently Asked Questions (FAQ)
 
 <details>
-<summary><b>1. Thoát khỏi màn hình ảo hoặc khóa màn hình điện thoại thì 3 game có bị tắt không?</b></summary>
+<summary><b>1. Do my 3 games stay alive if I leave the Virtual Screen viewer or lock my phone?</b></summary>
 <br/>
-<b>Không.</b> Khi bật <b>Wake Lock</b> và <b>Daemon độc lập</b>, cả 3 màn hình ảo chạy ở mức hệ thống (UID 2000) cùng <code>PARTIAL_WAKE_LOCK</code> + <code>WifiLock</code>. Bạn có thể tắt màn hình chính hoặc dùng app khác thoải mái, game chỉ dừng khi bạn tự bấm nút <b>Dừng</b>.
+<b>Yes.</b> With <b>Wake Lock</b> and <b>Detached Daemon</b> enabled, all 3 virtual displays run independently at UID 2000 alongside <code>PARTIAL_WAKE_LOCK</code> + <code>WifiLock</code>. You can switch to any other app or turn off your physical screen—your virtual screens remain active until you explicitly tap <b>Stop</b>.
 </details>
 
 <details>
-<summary><b>2. Máy Xiaomi (HyperOS / MIUI) cần lưu ý gì thêm?</b></summary>
+<summary><b>2. Any extra tips for Xiaomi (HyperOS / MIUI) devices?</b></summary>
 <br/>
-Hãy bật <b>Không hạn chế (No restrictions)</b> trong phần <i>Tiết kiệm pin</i> của TriGuard và bật <b>Tự khởi chạy (Autostart)</b> để thanh thông báo Wake Lock không bao giờ bị hệ thống đóng ngầm.
-</details>
-
-<details>
-<summary><b>3. Tại sao không có trên Google Play?</b></summary>
-<br/>
-Google Play cấm các ứng dụng sử dụng Shizuku / <code>app_process</code> và quyền tạo màn hình ảo hệ thống cho app khác. Vì vậy TriGuard VScreen được phát hành chính thức miễn phí qua <b>GitHub Releases</b>.
+Set TriGuard's battery saver mode to <b>No restrictions</b> and enable <b>Autostart</b> in MIUI/HyperOS App Info so the system never dismisses the Wake Lock service or per-screen notifications.
 </details>
 
 ---
 
 <div align="center">
-  <sub>Nếu thấy hữu ích, hãy tặng repo 1 ⭐ <b>Star</b> để ủng hộ phát triển thêm tính năng mới!</sub>
+  <sub>If TriGuard VScreen helps you, please drop a ⭐ <b>Star</b> on this repository!</sub>
 </div>

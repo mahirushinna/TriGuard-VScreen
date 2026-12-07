@@ -1,15 +1,20 @@
 # Changelog
 
+## [v2.1.0] - 2026-12-08
+### Added
+- **Full Bilingual Support (English & Tiếng Việt)**: Complete English & Vietnamese translations across Dashboard, Fullscreen Virtual Screen Viewer, App Picker, and persistent WakeLock / per-screen notifications.
+- **First-Launch Language Selector Dialog**: Prompts users to pick **English** or **Tiếng Việt** on first start, plus an instant `Lang: EN` / `Ngôn ngữ: VI` switcher chip on the top bar.
+- **Hardened Release Pipeline**: Upgraded compile-time 256-bit string encryption (879 encrypted literals) + R8 Full-Mode Aggressive Obfuscation + runtime certificate verification.
+
 ## [v2.0.0] - 2026-12-08
 ### Added
-- **Trình xem Màn hình ảo toàn màn hình (`VirtualScreenActivity`)**: hỗ trợ chuyển nhanh 3 màn hình ảo (`Màn #1 / #2 / #3`), chạm (tap), vuốt/cuộn (swipe), nhập văn bản + `Enter`, phím `Quay lại`, `Ứng dụng`, `Sang màn hình của tôi (Display #0)`, và `Dừng` riêng từng màn.
-- **Hệ thống thông báo theo từng màn ảo + Wake Lock**: 1 thông báo tổng Wake Lock kèm nút bật/tắt nhanh và N thông báo riêng tương ứng số màn ảo đang chạy (1–3).
-- **Khóa Wake Lock bất tử**: giữ toàn bộ màn hình ảo và game sống liên tục cho đến khi người dùng chủ động bấm Dừng.
-- **Bảo vệ bản phát hành cấp cao**: R8 Full-Mode Aggressive Obfuscation, Compile-Time 256-bit String Encryption, Runtime APK Signature Integrity Check.
+- **Fullscreen Interactive Virtual Screen Viewer (`VirtualScreenActivity`)**: Instant switcher for Screens #1 / #2 / #3, aspect-accurate Tap & Swipe injection, direct Text + Enter bar, Back, App Picker, Move to Main Display (`Display #0`), and per-screen Stop.
+- **Per-Screen Notification Architecture & Immortal WakeLock**: Master WakeLock notification with quick toggle + 1 dedicated notification per active virtual screen (1–3).
+- **Hardened Release Build**: R8 Full-Mode Obfuscation, Compile-Time 256-bit String Encryption, and Runtime APK Signature Integrity Guard.
 
 ### Fixed
-- Sửa triệt để lỗi không nhận diện / không gọi được hộp thoại cấp quyền Shizuku bằng cách bổ sung quyền chuẩn `moe.shizuku.manager.permission.API_V23` và `moe.shizuku.client.V3_SUPPORT`, kèm cơ chế tự kích hoạt hộp thoại cấp quyền khi quay lại app.
-- Nâng độ phân giải mặc định lên `540×960@240dpi` sắc nét hơn và tối ưu phân tích `dumpsys` không phụ thuộc `grep` (tương thích tốt hơn với Xiaomi HyperOS / MIUI / Android 14–16).
+- Fixed Shizuku binder discovery & permission prompt by adding `moe.shizuku.manager.permission.API_V23` and `moe.shizuku.client.V3_SUPPORT`, plus automatic permission prompt trigger upon returning from Shizuku.
+- Upgraded default virtual display resolution to `540×960@240dpi` and switched `dumpsys` parsing to pure Java for reliable Xiaomi HyperOS / MIUI / Android 14–16 compatibility.
 
 ## [v1.0.0] - 2026-12-08
-- Bản phát hành đầu tiên với 3x VirtualDisplay Daemon, Watchdog tự phục hồi, Foreground Service + WakeLock + WifiLock, Local Presentation fallback và MediaProjection dự phòng.
+- Initial release with 3x VirtualDisplay Daemon, PID/OOM Watchdog, ForegroundService + WakeLock + WifiLock, Local Presentation fallback, and MediaProjection fallback.
