@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B12"/>
+      <stop offset="55%" stop-color="#0D1626"/>
+      <stop offset="100%" stop-color="#091C22"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="phoneGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132238"/>
+      <stop offset="100%" stop-color="#0B1320"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="420" rx="22" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="1198" height="418" rx="21" fill="none" stroke="#1E324D" stroke-width="2"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#18273D" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="84" x2="1200" y2="84"/>
+    <line x1="0" y1="168" x2="1200" y2="168"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="336" x2="1200" y2="336"/>
+    <line x1="200" y1="0" x2="200" y2="420"/>
+    <line x1="400" y1="0" x2="400" y2="420"/>
+    <line x1="600" y1="0" x2="600" y2="420"/>
+    <line x1="800" y1="0" x2="800" y2="420"/>
+    <line x1="1000" y1="0" x2="1000" y2="420"/>
+  </g>
+
+  <!-- Left Brand Block -->
+  <g transform="translate(64, 72)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="236" height="32" rx="16" fill="#0F2A22" stroke="#10B981" stroke-width="1.2"/>
+    <circle cx="18" cy="16" r="5" fill="#10B981"/>
+    <text x="32" y="21" fill="#34D399" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">3x VIRTUAL DISPLAY · NO-ROOT</text>
+
+    <!-- Title -->
+    <text x="0" y="96" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">TriGuard</text>
+    <text x="242" y="96" fill="url(#accentGrad)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">VScreen</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="142" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Giữ đồng thời 3 ứng dụng &amp; game luôn chạy TOP</text>
+    <text x="0" y="170" fill="#64748B" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16">Keep 3 Android apps alive simultaneously · Shizuku / ADB · Immortal WakeLock</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 206)">
+      <rect x="0" y="0" width="142" height="36" rx="10" fill="#132238" stroke="#284166" stroke-width="1.2"/>
+      <text x="71" y="23" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700">Shizuku / ADB</text>
+
+      <rect x="154" y="0" width="166" height="36" rx="10" fill="#132238" stroke="#284166" stroke-width="1.2"/>
+      <text x="237" y="23" text-anchor="middle" fill="#10B981" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700">Wake Lock Lock-In</text>
+
+      <rect x="332" y="0" width="150" height="36" rx="10" fill="#132238" stroke="#284166" stroke-width="1.2"/>
+      <text x="407" y="23" text-anchor="middle" fill="#F59E0B" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700">Android 8 – 16</text>
+    </g>
+
+    <text x="0" y="278" fill="#475569" font-family="Consolas, Menlo, monospace" font-size="13">v2.0.0 · 90 KB Ultra-Light · Hardened R8 + Encrypted Release</text>
+  </g>
+
+  <!-- Right Graphic: 3 Independent Virtual Displays -->
+  <g transform="translate(650, 52)">
+    <!-- Ambient glow behind screens -->
+    <ellipse cx="240" cy="175" rx="220" ry="125" fill="#0EA5E9" opacity="0.09" filter="url(#softGlow)"/>
+
+    <!-- VScreen #1 (Left) -->
+    <g transform="translate(0, 38)">
+      <rect x="0" y="0" width="148" height="260" rx="18" fill="url(#phoneGrad)" stroke="#38BDF8" stroke-width="2"/>
+      <rect x="10" y="14" width="128" height="22" rx="6" fill="#0B1320"/>
+      <circle cx="22" cy="25" r="4" fill="#10B981"/>
+      <text x="32" y="29" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">VScreen #1</text>
+      <rect x="10" y="46" width="128" height="156" rx="10" fill="#080E18" stroke="#1E324D"/>
+      <rect x="28" y="84" width="92" height="58" rx="12" fill="#172B47" stroke="#38BDF8" stroke-width="1.2"/>
+      <text x="74" y="110" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">APP / GAME 1</text>
+      <text x="74" y="128" text-anchor="middle" fill="#34D399" font-family="Consolas, monospace" font-size="10">TOP · OOM 0</text>
+      <rect x="24" y="164" width="100" height="18" rx="9" fill="#0D2920"/>
+      <text x="74" y="177" text-anchor="middle" fill="#10B981" font-family="Consolas, monospace" font-size="10">Display #5</text>
+      <text x="74" y="232" text-anchor="middle" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11">Tap · Swipe · Input</text>
+    </g>
+
+    <!-- VScreen #3 (Right) -->
+    <g transform="translate(332, 38)">
+      <rect x="0" y="0" width="148" height="260" rx="18" fill="url(#phoneGrad)" stroke="#38BDF8" stroke-width="2"/>
+      <rect x="10" y="14" width="128" height="22" rx="6" fill="#0B1320"/>
+      <circle cx="22" cy="25" r="4" fill="#10B981"/>
+      <text x="32" y="29" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">VScreen #3</text>
+      <rect x="10" y="46" width="128" height="156" rx="10" fill="#080E18" stroke="#1E324D"/>
+      <rect x="28" y="84" width="92" height="58" rx="12" fill="#172B47" stroke="#38BDF8" stroke-width="1.2"/>
+      <text x="74" y="110" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800">APP / GAME 3</text>
+      <text x="74" y="128" text-anchor="middle" fill="#34D399" font-family="Consolas, monospace" font-size="10">TOP · OOM 0</text>
+      <rect x="24" y="164" width="100" height="18" rx="9" fill="#0D2920"/>
+      <text x="74" y="177" text-anchor="middle" fill="#10B981" font-family="Consolas, monospace" font-size="10">Display #7</text>
+      <text x="74" y="232" text-anchor="middle" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11">Auto-Recover</text>
+    </g>
+
+    <!-- VScreen #2 (Center Elevated) -->
+    <g transform="translate(158, 6)">
+      <rect x="0" y="0" width="164" height="300" rx="20" fill="url(#phoneGrad)" stroke="#10B981" stroke-width="2.6"/>
+      <rect x="12" y="16" width="140" height="26" rx="7" fill="#0B1320"/>
+      <circle cx="25" cy="29" r="4.5" fill="#10B981"/>
+      <text x="36" y="33" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">VScreen #2</text>
+      <text x="144" y="33" text-anchor="end" fill="#10B981" font-family="Consolas, monospace" font-size="10" font-weight="700">WL</text>
+
+      <rect x="12" y="52" width="140" height="184" rx="12" fill="#060B13" stroke="#1F3B36"/>
+      <rect x="26" y="88" width="112" height="70" rx="14" fill="#0D2920" stroke="#10B981" stroke-width="1.4"/>
+      <text x="82" y="118" text-anchor="middle" fill="#34D399" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">APP / GAME 2</text>
+      <text x="82" y="139" text-anchor="middle" fill="#A7F3D0" font-family="Consolas, monospace" font-size="11">MULTI-RESUME</text>
+
+      <rect x="28" y="178" width="108" height="22" rx="11" fill="#0F2942"/>
+      <text x="82" y="193" text-anchor="middle" fill="#38BDF8" font-family="Consolas, monospace" font-size="11" font-weight="700">Display #6 · LIVE</text>
+
+      <!-- Bottom miniature nav bar -->
+      <rect x="12" y="248" width="140" height="36" rx="9" fill="#0B1320"/>
+      <text x="82" y="270" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">↩  ·  ⊞  ·  📱  ·  ▢</text>
+    </g>
+  </g>
+</svg>
