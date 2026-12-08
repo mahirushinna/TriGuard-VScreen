@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.4.0] - 2026-12-08
+### Added
+- **Mandatory In-App GitHub Auto-Updater**: Automatically checks `mahirushinna/TriGuard-VScreen` GitHub Releases (with zero-rate-limit redirect fallback) while remaining offline-safe when there is no internet connection.
+- **Forced Update Enforcement**: Displays a non-dismissible update dialog (blocking Back/dismissal across both Dashboard and Virtual Screen Viewer) whenever a newer release is available on GitHub, displaying the version bump and release notes.
+- **1-Tap In-App APK Download & Native Android Update**: Tapping **Update Now** downloads the official `.apk` inside the app with a live progress bar, validates APK integrity and package identity, requests `REQUEST_INSTALL_PACKAGES` once if needed (auto-resuming on return), and launches Android's native `PackageInstaller` 1-tap update dialog.
+
 ## [v2.3.2] - 2026-12-08
 ### Changed & Improved
 - **Streamlined Dashboard UI**: Removed the ADB one-command setup panel, the Live System Console log box, and the MediaProjection fallback button for a cleaner, faster, Shizuku-focused interface.
