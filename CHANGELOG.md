@@ -1,5 +1,13 @@
 # Changelog
 
+## [v2.3.0] - 2026-12-08
+### Added
+- **Mute Virtual Screens Only (`🔇` / `🔊`)**: Silence all virtual displays at once or toggle audio per screen (#1, #2, #3) directly from the Dashboard or Fullscreen Viewer using per-app `PLAY_AUDIO` + `TAKE_AUDIO_FOCUS` isolation—your main phone apps (TikTok, YouTube, music, calls) remain completely unaffected. Audio automatically restores when unmuted, moved to the main screen, or stopped.
+- **One-Time First-Launch Language Setup**: Pick **English** or **Tiếng Việt** once on first launch and keep that selection permanently.
+
+### Fixed
+- **Fixed Ghost App Relaunch After Swiping TriGuard from Recents**: Added a 12-second heartbeat dead-man's switch inside `VirtualDisplayDaemon`, clean daemon shutdown in `onTaskRemoved` / `onDestroy`, safer default non-detached daemon lifecycle, and automatic cleanup of any orphaned daemon left over from older versions—swiping TriGuard away now cleanly stops background relaunches so apps never get stuck reopening.
+
 ## [v2.2.0] - 2026-12-08
 ### Performance & Touch Overhaul
 - **30–40 FPS Persistent Binary Live Stream**: Replaced slow Base64 polling with a persistent `TCP_NODELAY` binary frame stream + off-main-thread `SurfaceView` rendering and reusable `Bitmap` buffers (eliminates stutter & GC lag).

@@ -19,7 +19,7 @@
 </p>
 
 <h3>
-  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.2.0 (.APK)</a> 👈
+  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.3.0 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -45,16 +45,16 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.2.0)
+## 🚀 Key Features (v2.3.0)
 
 ### 1. ⚡ High-FPS Live Stream & Sub-Millisecond Native Multi-Touch
 - **30–40 FPS Binary Live Stream**: Persistent TCP binary frame streaming rendered off the main thread on a hardware-accelerated `SurfaceView` with zero-allocation bitmap reuse — silky smooth scrolling and gameplay.
 - **Native Multi-Touch (< 1ms Latency)**: Injects real Android `MotionEvent` & `KeyEvent` streams directly via in-process `InputManager.injectInputEvent` (up to 10 simultaneous fingers — real-time drag, hold, joystick, and rapid taps).
 - **Auto-Upright Landscape Games + 1-Tap Rotate**: Automatically detects landscape game rotation (e.g., Free Fire MAX), rotates the display upright with pixel-accurate touch mapping, and provides a 1-tap **`⟳ Rotate`** fullscreen landscape mode.
+- **Mute Virtual Screens Only (`🔇` / `🔊`)**: Silence all virtual displays—or mute individual Screens #1/#2/#3—using per-app `PLAY_AUDIO` + `TAKE_AUDIO_FOCUS` isolation without affecting TikTok, YouTube, Spotify, or calls on your main screen. Audio is automatically restored when unmuted, moved to the main display, or stopped.
 
 ### 2. 🌐 Full Bilingual UI (English & Tiếng Việt)
-- Prompts you to choose **English** or **Tiếng Việt** cleanly on first launch.
-- Switch between **English** and **Tiếng Việt** anytime with 1 tap from the top bar — updates both the UI and persistent notifications immediately.
+- Clean one-time first-launch setup lets you choose **English** or **Tiếng Việt** permanently across all screens, controls, and notifications.
 
 ### 3. 🖥️ 3 Independent Interactive Virtual Displays
 - Creates up to **3 separate Virtual Displays** (`Display #ID` per slot) with a 5-tier adaptive flag engine (`T1-Full14+` → `T5-Minimal`) for broad compatibility across **Android 8 through Android 16** (including strict Android 15/16 `ADD_TRUSTED_DISPLAY` handling).
@@ -97,7 +97,7 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.2.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
+1. Download **`TriGuard-VScreen-v2.3.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
 2. Install on your Android device (Android 8.0 – 16) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
@@ -123,9 +123,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.2.0`)
+### Official Verification (`v2.3.0`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `cd29bfe6c9ba4fc6d2e199a4f74f8b36c8dc6071176479fc05739322829e99da`
+- **APK SHA-256:** `62de8886e015cb1be15b3278263f27616190fa6e0ca19bdd908579fc50426d2f`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---
