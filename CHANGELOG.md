@@ -1,5 +1,10 @@
 # Changelog
 
+## [v2.3.1] - 2026-12-08
+### Fixed
+- **Fixed Shizuku Managed Daemon Launch (`LOCAL FALLBACK` bug)**: Fixed POSIX shell syntax (`export CLASSPATH=...; exec app_process ...`) when launching the managed UID-2000 daemon via Shizuku, plus added live stderr diagnostics to the console log.
+- **Fixed Android 15/16 Edge-to-Edge Status Bar Overlap**: Added `fitsSystemWindows(true)` to `MainActivity` and `VirtualScreenActivity` so the top header never clips behind the status bar.
+
 ## [v2.3.0] - 2026-12-08
 ### Added
 - **Mute Virtual Screens Only (`🔇` / `🔊`)**: Silence all virtual displays at once or toggle audio per screen (#1, #2, #3) directly from the Dashboard or Fullscreen Viewer using per-app `PLAY_AUDIO` + `TAKE_AUDIO_FOCUS` isolation—your main phone apps (TikTok, YouTube, music, calls) remain completely unaffected. Audio automatically restores when unmuted, moved to the main screen, or stopped.
