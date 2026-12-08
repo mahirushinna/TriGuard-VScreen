@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.6.3] - 2026-12-08
+### Fixed
+- **Fixed Main-Screen Multitasking / Recents Glitch (ColorOS / RealmeUI / OxygenOS / Android 14–16)**: Isolated virtual displays cleanly from Display #0 by enabling `FLAG_OWN_FOCUS` + `FLAG_OWN_DISPLAY_GROUP` (`T1-Iso14+`) while removing `FLAG_SHOULD_SHOW_SYSTEM_DECORATIONS`, `FLAG_PRESENTATION`, and `FLAG_DEVICE_DISPLAY_GROUP` so landscape games on virtual displays never rotate or break Recents gestures on your main phone screen.
+- **Excluded Virtual-Display Games from Main Recents Stack**: Launched apps onto virtual displays with `FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS` (`0x10800000`) so your phone's Recents list stays clean while keeping normal behavior when moving an app back to the main screen (`To My Screen`).
+- **Improved Android 14–16 Watchdog Detection & Daemon Refresh (`PONG 263`)**: Improved `dumpsys activity activities` matching (`Hist  #0` / `ActivityRecord`) to prevent unnecessary refocus calls and automatically upgrade older daemon instances.
+
 ## [v2.6.2] - 2026-12-08
 ### Fixed
 - **Fixed Fullscreen Viewer Header Jump**: Shortened viewer screen titles to compact **`Screen 1`–`5`** (`Màn 1`–`5`) and locked single-line ellipsizing across the header title, subtitle, and FPS indicator so the top bar never shifts vertically when FPS updates or when switching between screens.
