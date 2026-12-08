@@ -49,11 +49,11 @@
     <text x="242" y="96" fill="url(#accentGrad)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">VScreen</text>
 
     <text x="0" y="142" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Keep 3 Android Apps &amp; Games Running TOP Simultaneously</text>
-    <text x="0" y="170" fill="#64748B" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16">3 Independent Virtual Displays · Shizuku / ADB · Immortal WakeLock</text>
+    <text x="0" y="170" fill="#64748B" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16">3 Independent Virtual Displays · Shizuku UID 2000 · Immortal WakeLock</text>
 
     <g transform="translate(0, 206)">
       <rect x="0" y="0" width="142" height="36" rx="10" fill="#132238" stroke="#284166" stroke-width="1.2"/>
-      <text x="71" y="23" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700">Shizuku / ADB</text>
+      <text x="71" y="23" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700">Shizuku UID 2000</text>
 
       <rect x="154" y="0" width="166" height="36" rx="10" fill="#132238" stroke="#284166" stroke-width="1.2"/>
       <text x="237" y="23" text-anchor="middle" fill="#10B981" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700">Wake Lock Lock-In</text>
@@ -62,7 +62,7 @@
       <text x="407" y="23" text-anchor="middle" fill="#F59E0B" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700">Android 8 – 16</text>
     </g>
 
-    <text x="0" y="278" fill="#475569" font-family="Consolas, Menlo, monospace" font-size="13">v2.3.1 · High-FPS Stream · Native Multi-Touch · Virtual Audio Mute</text>
+    <text x="0" y="278" fill="#475569" font-family="Consolas, Menlo, monospace" font-size="13">v2.3.2 · High-FPS Stream · Native Multi-Touch · Virtual Audio Mute</text>
   </g>
 
   <!-- Right Graphic: 3 Independent Virtual Displays -->

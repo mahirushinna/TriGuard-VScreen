@@ -13,13 +13,13 @@
   </a>
   <img src="https://img.shields.io/badge/Android-8.0%20%E2%80%93%2016-38BDF8?style=for-the-badge&logo=android&logoColor=white" alt="Android 8-16"/>
   <img src="https://img.shields.io/badge/Root-Not%20Required-0EA5E9?style=for-the-badge" alt="No Root"/>
-  <img src="https://img.shields.io/badge/Shizuku%20%2F%20ADB-UID%202000-F59E0B?style=for-the-badge" alt="Shizuku ADB"/>
+  <img src="https://img.shields.io/badge/Shizuku-UID%202000-F59E0B?style=for-the-badge" alt="Shizuku UID 2000"/>
   <img src="https://img.shields.io/badge/Languages-English%20%7C%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-8B5CF6?style=for-the-badge" alt="Bilingual"/>
   <img src="https://img.shields.io/badge/Build-R8%20%2B%20Encrypted-DC2626?style=for-the-badge" alt="Hardened Build"/>
 </p>
 
 <h3>
-  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.3.1 (.APK)</a> 👈
+  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.3.2 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -30,7 +30,7 @@
 
 On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switching away from a game or locking your phone immediately demotes the app to background (`BG` / `CACHED`) where Android's Low Memory Killer (LMK), Doze mode, and OEM battery managers aggressively **kill it**.
 
-**TriGuard VScreen** solves this **without Root** by spinning up **3 independent system-level Virtual Displays (UID 2000)** via **Shizuku** or **ADB**, keeping **all 3 selected apps/games in active `TOP / RESUMED` multi-resume state simultaneously**, reinforced by an **Immortal WakeLock** and an automatic **PID/OOM Watchdog**.
+**TriGuard VScreen** solves this **without Root** by spinning up **3 independent system-level Virtual Displays (UID 2000)** via **Shizuku**, keeping **all 3 selected apps/games in active `TOP / RESUMED` multi-resume state simultaneously**, reinforced by an **Immortal WakeLock** and an automatic **PID/OOM Watchdog**.
 
 | Feature | Standard Background | Single Virtual Display | 🛡️ **TriGuard VScreen (3x VScreen)** |
 | :--- | :---: | :---: | :---: |
@@ -45,7 +45,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.3.1)
+## 🚀 Key Features (v2.3.2)
 
 ### 1. ⚡ High-FPS Live Stream & Sub-Millisecond Native Multi-Touch
 - **30–40 FPS Binary Live Stream**: Persistent TCP binary frame streaming rendered off the main thread on a hardware-accelerated `SurfaceView` with zero-allocation bitmap reuse — silky smooth scrolling and gameplay.
@@ -63,7 +63,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
   - Aspect-accurate **Tap** and **Swipe/Scroll** gesture injection.
   - Direct **Text Input + Enter** bar for typing into focused fields inside games/apps.
   - Quick navigation controls: **Back** · **Apps (launch/switch app directly on that virtual screen)** · **To My Screen (move app to Display #0)** · **Stop (per-screen stop)**.
-  - **Smart Battery Saver**: streams live frames (~4.5 FPS) only while you are viewing; pressing Back or Home stops frame encoding completely while **all 3 virtual displays and games stay running in the background**.
+  - **Smart Battery Saver**: streams live frames (30–40 FPS) only while you are viewing; pressing Back or Home stops frame encoding completely while **all 3 virtual displays and games stay running in the background**.
 
 ### 4. 🔔 Per-Screen Notifications & Immortal WakeLock
 - **Master WakeLock Notification**: displays active virtual screen count and `(holding wake lock)` status, with instant **Enable/Disable Wake Lock** and **Stop All** actions directly from the notification shade.
@@ -72,11 +72,10 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ### 5. 🛡️ Complete No-Root Anti-Kill Stack
 - **One-Tap Shizuku Integration** (full `API_V23` + `V3_SUPPORT` compliance with automatic permission prompt).
-- **One-Command ADB Fallback** (works identically without Shizuku via PC ADB or Wireless ADB).
 - **PID & OOM Watchdog**: monitors process health every 3–15s and automatically relaunches any killed or backgrounded app back onto its dedicated `Display #ID`.
 - **Automatic System Exemptions**: `cmd deviceidle whitelist`, `appops RUN_IN_BACKGROUND / RUN_ANY_IN_BACKGROUND / WAKE_LOCK allow`, `am set-standby-bucket active`, and **Android 12+ Phantom Process Killer** mitigation.
-- **Detached Daemon (`nohup`)**: keeps all 3 virtual screens running even if you swipe TriGuard from Recents.
-- **Local Fallback Layers**: `ForegroundService (specialUse)`, Local 3x Presentation VirtualDisplays, MediaProjection fallback, draggable Floating Status Pill overlay, optional Accessibility Watchdog, and `BOOT_COMPLETED` auto-restore.
+- **Clean Lifecycle & 12s Heartbeat Guard**: automatically stops background relaunches when TriGuard is swiped from Recents, with an optional **Detached Daemon** toggle if you want background persistence without the app process.
+- **Local Fallback Layers**: `ForegroundService (specialUse)`, Local 3x Presentation VirtualDisplays, draggable Floating Status Pill overlay, optional Accessibility Watchdog, and `BOOT_COMPLETED` auto-restore.
 
 ---
 
@@ -84,7 +83,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ```mermaid
 flowchart LR
-    UI["TriGuard Dashboard & Fullscreen VirtualScreen Viewer"] -->|"Loopback TCP 127.0.0.1:47291"| D["VirtualDisplay Daemon (UID 2000 · Shizuku / ADB)"]
+    UI["TriGuard Dashboard & Fullscreen VirtualScreen Viewer"] -->|"Loopback TCP 127.0.0.1:47291"| D["VirtualDisplay Daemon (UID 2000 · Shizuku)"]
     FGS["GuardForegroundService (WakeLock + WifiLock + Per-Screen Notifications)"] --> D
     D --> VD1["VirtualDisplay #1 → App / Game 1 (TOP)"]
     D --> VD2["VirtualDisplay #2 → App / Game 2 (TOP)"]
@@ -97,16 +96,14 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.3.1.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
+1. Download **`TriGuard-VScreen-v2.3.2.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
 2. Install on your Android device (Android 8.0 – 16) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
-1. **Grant Shizuku** *(recommended)*:
+1. **Grant Shizuku**:
    - Start **Shizuku** via *Wireless Debugging*.
    - Return to **TriGuard VScreen** → tap **GRANT SHIZUKU PERMISSION NOW** → select **Allow**.
 2. Tap **Ignore Battery** and **Allow Notif** on the top status chip bar.
-
-> **Don't use Shizuku?** Scroll to the **ADB One-Command Setup** card inside the app, tap **Copy ADB Command**, run it once via PC or Wireless ADB, then tap **Test Daemon** for the exact same 3x Virtual Display engine!
 
 ### Step 3: Pick 3 Apps & Launch
 1. Assign up to **3 apps/games** to **VScreen #1**, **VScreen #2**, and **VScreen #3**.
@@ -123,9 +120,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.3.1`)
+### Official Verification (`v2.3.2`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `fb289e0fe07fd13f60b706e9abccc9dd7de172bf4557a215f520571ab0e11324`
+- **APK SHA-256:** `d86734faed1de4bfe32d6390353c58520239dc1e832106bcdc55389e84cdce51`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---

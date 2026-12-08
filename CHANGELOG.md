@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.3.2] - 2026-12-08
+### Changed & Improved
+- **Streamlined Dashboard UI**: Removed the ADB one-command setup panel, the Live System Console log box, and the MediaProjection fallback button for a cleaner, faster, Shizuku-focused interface.
+- **Lower Runtime Overhead**: Stripped unnecessary in-memory log buffers and status log serialization from both the app and UID-2000 daemon (`STATUS` payloads are smaller and produce less GC pressure), and removed the unused `FOREGROUND_SERVICE_MEDIA_PROJECTION` permission.
+- **Automatic Daemon Upgrade**: Bumped daemon protocol ping so upgrading from `v2.3.1` seamlessly refreshes any existing background daemon.
+
 ## [v2.3.1] - 2026-12-08
 ### Fixed
 - **Fixed Shizuku Managed Daemon Launch (`LOCAL FALLBACK` bug)**: Fixed POSIX shell syntax (`export CLASSPATH=...; exec app_process ...`) when launching the managed UID-2000 daemon via Shizuku, plus added live stderr diagnostics to the console log.
