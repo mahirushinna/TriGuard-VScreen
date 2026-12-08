@@ -19,7 +19,7 @@
 </p>
 
 <h3>
-  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.5.0 (.APK)</a> 👈
+  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.6.0 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -38,6 +38,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 | Apps kept in active `TOP` state simultaneously | 1 (physical screen) | 1 | **5 independent apps at once** |
 | Keeps running after leaving viewer or locking screen | ❌ | ✅ | ✅ |
 | Live interactive viewer (Tap, Swipe, Text, Switch) | ❌ | ✅ | ✅ (**Instant switch #1 – #5**) |
+| Exact 1:1 Multi-Screen Gesture Sync | ❌ | ❌ | ✅ (**Pick which screens #1–#5 sync**) |
 | Virtual Display FPS Limiter (Battery Saver) | ❌ | ❌ | ✅ (**Normal / 30 / 20 / 15 / 10 / 5 FPS**) |
 | Notification bar WakeLock + per-screen notifications | ❌ | 1 notification | **1 WakeLock + N per active screen** |
 | Automatic recovery if an app crashes or gets killed | ❌ | Limited | ✅ (**Continuous PID & OOM Watchdog**) |
@@ -46,29 +47,33 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.5.0)
+## 🚀 Key Features (v2.6.0)
 
-### 1. 🔋 Virtual Display FPS Limiter (Battery Saver) & 5 Independent Screens
+### 1. 🔗 Exact 1:1 Multi-Screen Gesture Sync
+- **Pixel-Accurate Mirroring (< 1ms Latency)**: Mirrors taps, holds, swipes, joystick drags, multi-touch (up to 10 fingers), Back key, and text input identically across synced virtual displays inside the UID-2000 daemon using exact logical coordinates and shared timestamps.
+- **Selective Screen Grouping (`#1` – `#5`)**: Pick exactly which virtual screens participate in sync (e.g., sync `#1, #2, #3` while `#4, #5` stay completely independent) directly from the dashboard card right below the FPS limiter, with quick **Select All / Clear** actions and a 1-tap **`🔗`** live toggle inside the fullscreen viewer.
+
+### 2. 🔋 Virtual Display FPS Limiter (Battery Saver) & 5 Independent Screens
 - **5 Independent Virtual Displays**: Run and keep up to **5 apps/games simultaneously** in active `TOP` state (`VScreen #1` through `VScreen #5`), each with its own `Display #ID`, independent controls, and dedicated notification.
 - **Global Virtual Display FPS Cap (`Normal` / `30` / `20` / `15` / `10` / `5` FPS)**:
   - Choose **`Normal`** for zero intervention (full default FPS).
   - Select **`30` / `20` / `15` / `10` / `5` FPS** to throttle **all virtual displays** immediately to save battery and cut GPU/CPU heat (using native `VirtualDisplayConfig.setRequestedRefreshRate`, `Surface.setFrameRate`, Android 12+ `cmd game set --fps`, and consumer pacing). Automatically restores normal FPS when switched back to `Normal`, moved to the main screen, or stopped.
 
-### 2. ⚡ High-FPS Live Stream & Sub-Millisecond Native Multi-Touch
+### 3. ⚡ High-FPS Live Stream & Sub-Millisecond Native Multi-Touch
 - **30–40 FPS Binary Live Stream**: Persistent TCP binary frame streaming rendered off the main thread on a hardware-accelerated `SurfaceView` with zero-allocation bitmap reuse — silky smooth scrolling and gameplay.
 - **Native Multi-Touch (< 1ms Latency)**: Injects real Android `MotionEvent` & `KeyEvent` streams directly via in-process `InputManager.injectInputEvent` (up to 10 simultaneous fingers — real-time drag, hold, joystick, and rapid taps).
 - **Auto-Upright Landscape Games + 1-Tap Rotate**: Automatically detects landscape game rotation (e.g., Free Fire MAX), rotates the display upright with pixel-accurate touch mapping, and provides a 1-tap **`⟳ Rotate`** fullscreen landscape mode.
 - **Mute Virtual Screens Only (`🔇` / `🔊`)**: Silence all virtual displays—or mute individual Screens #1–#5—using per-app `PLAY_AUDIO` + `TAKE_AUDIO_FOCUS` isolation without affecting TikTok, YouTube, Spotify, or calls on your main screen. Audio is automatically restored when unmuted, moved to the main display, or stopped.
 
-### 3. 🔄 Forced In-App Auto-Updater (GitHub Releases)
+### 4. 🔄 Forced In-App Auto-Updater (GitHub Releases)
 - **Automatic Update Check**: Detects new official releases on GitHub automatically (with redirect fallback for zero API rate-limit issues) while remaining completely offline-safe when no internet is available.
 - **Mandatory Update Enforcement**: When a newer release is published, users are prompted with a non-dismissible update dialog showing the new version and changelog.
 - **1-Tap In-App Download & Update**: Downloads the verified `.apk` directly inside the app with live progress and launches Android's native `PackageInstaller` update prompt (automatically resumes installation as soon as *Install unknown apps* permission is granted).
 
-### 4. 🌐 Full Bilingual UI (English & Tiếng Việt)
+### 5. 🌐 Full Bilingual UI (English & Tiếng Việt)
 - Clean one-time first-launch setup lets you choose **English** or **Tiếng Việt** permanently across all screens, controls, and notifications.
 
-### 5. 🖥️ Fullscreen Interactive Viewer & Per-Screen Notifications
+### 6. 🖥️ Fullscreen Interactive Viewer & Per-Screen Notifications
 - Creates up to **5 separate Virtual Displays** (`Display #ID` per slot) with a 5-tier adaptive flag engine (`T1-Full14+` → `T5-Minimal`) for broad compatibility across **Android 8 through Android 16** (including strict Android 15/16 `ADD_TRUSTED_DISPLAY` handling).
 - **Fullscreen Interactive Viewer**:
   - Instant top tab switcher for **VD #1 / #2 / #3 / #4 / #5**.
@@ -78,7 +83,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
   - **Smart Battery Saver**: streams live frames only while you are viewing; pressing Back or Home stops frame encoding completely while **all 5 virtual displays and games stay running in the background**.
 - **Master WakeLock Notification & 1 Notification Per Active Screen (`#1`–`#5`)**: toggle Wake Lock or Stop All directly from the notification shade, or tap any screen's notification to jump straight into it.
 
-### 6. 🛡️ Complete No-Root Anti-Kill Stack
+### 7. 🛡️ Complete No-Root Anti-Kill Stack
 - **One-Tap Shizuku Integration** (full `API_V23` + `V3_SUPPORT` compliance with automatic permission prompt).
 - **PID & OOM Watchdog**: monitors process health every 3–15s and automatically relaunches any killed or backgrounded app back onto its dedicated `Display #ID`.
 - **Automatic System Exemptions**: `cmd deviceidle whitelist`, `appops RUN_IN_BACKGROUND / RUN_ANY_IN_BACKGROUND / WAKE_LOCK allow`, `am set-standby-bucket active`, and **Android 12+ Phantom Process Killer** mitigation.
@@ -104,7 +109,7 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.5.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
+1. Download **`TriGuard-VScreen-v2.6.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
 2. Install on your Android device (Android 8.0 – 16) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
@@ -129,9 +134,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.5.0`)
+### Official Verification (`v2.6.0`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `500fca1ac91a2f3ef447414638a35356addf3101c9bf3645ddad94611c479d9b`
+- **APK SHA-256:** `2b425331ba80a3a79e578a609be6cb9ff6312787054bb1501245f61a21695f3c`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---

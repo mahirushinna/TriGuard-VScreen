@@ -1,5 +1,12 @@
 # Changelog
 
+## [v2.6.0] - 2026-12-08
+### Added
+- **Exact 1:1 Multi-Screen Gesture Sync (`Đồng bộ cử chỉ`)**: Added a dedicated Gesture Sync panel right below the FPS Limiter allowing you to toggle sync and choose exactly which screens (`#1` – `#5`) mirror touches and swipes (`Select All` / `Clear` included). Unselected screens remain completely independent.
+- **Sub-Millisecond In-Daemon Input Fan-Out**: Mirrors every `MotionEvent` (taps, long-presses, swipes, joystick drags, up to 10-finger multi-touch), `KeyEvent` (Back), and text input directly inside the UID-2000 daemon with exact normalized logical coordinates and identical timestamps — plus automatic `ACTION_CANCEL` cleanup if sync is toggled mid-touch.
+- **Fullscreen Viewer Quick Sync Toggle (`🔗`)**: Added a live `🔗` indicator and 1-tap toggle pill in `VirtualScreenActivity` plus linked-tab markers (`🔗`) so you can see and toggle sync without leaving your game.
+- **Automatic Daemon Protocol Upgrade (`PONG 260`)**: Seamlessly refreshes any running daemon from older versions.
+
 ## [v2.5.0] - 2026-12-08
 ### Added
 - **5 Independent Virtual Displays**: Expanded from 3 to **5 simultaneous virtual displays** (`VScreen #1` through `VScreen #5`), complete with a compact 5-tab viewer switcher (`VD #1`–`#5`), per-screen controls, and per-screen notifications.
