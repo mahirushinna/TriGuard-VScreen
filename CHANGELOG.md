@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.6.1] - 2026-12-08
+### Security
+- Security update.
+
 ## [v2.6.0] - 2026-12-08
 ### Added
 - **Exact 1:1 Multi-Screen Gesture Sync (`Đồng bộ cử chỉ`)**: Added a dedicated Gesture Sync panel right below the FPS Limiter allowing you to toggle sync and choose exactly which screens (`#1` – `#5`) mirror touches and swipes (`Select All` / `Clear` included). Unselected screens remain completely independent.
