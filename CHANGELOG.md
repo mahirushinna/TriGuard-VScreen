@@ -1,5 +1,13 @@
 # Changelog
 
+## [v2.2.0] - 2026-12-08
+### Performance & Touch Overhaul
+- **30–40 FPS Persistent Binary Live Stream**: Replaced slow Base64 polling with a persistent `TCP_NODELAY` binary frame stream + off-main-thread `SurfaceView` rendering and reusable `Bitmap` buffers (eliminates stutter & GC lag).
+- **Sub-Millisecond Native Multi-Touch (`InputManager.injectInputEvent`)**: Replaced shell `input` subprocesses with direct in-process `MotionEvent` & `KeyEvent` injection over a persistent binary input socket — real-time dragging, scrolling, long-press, and up to 10-finger multi-touch!
+- **Auto-Upright Landscape Games & 1-Tap Rotate**: Automatically corrects sideways landscape games (such as Free Fire MAX) with exact logical display touch mapping, plus a **`⟳ Rotate`** button for fullscreen landscape gameplay.
+- **Cold-Start Grace Period**: Added a 10-second cold-start grace period in the watchdog so heavy Unity/3D games finish booting smoothly without premature relaunches.
+- **Auto-Upgrade Stale Daemon**: Automatically replaces older background daemon instances when upgrading to v2.2.0.
+
 ## [v2.1.0] - 2026-12-08
 ### Added
 - **Full Bilingual Support (English & Tiếng Việt)**: Complete English & Vietnamese translations across Dashboard, Fullscreen Virtual Screen Viewer, App Picker, and persistent WakeLock / per-screen notifications.

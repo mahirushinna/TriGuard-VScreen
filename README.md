@@ -19,7 +19,7 @@
 </p>
 
 <h3>
-  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.1.0 (.APK)</a> 👈
+  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.2.0 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -45,13 +45,18 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.1.0)
+## 🚀 Key Features (v2.2.0)
 
-### 1. 🌐 Full Bilingual UI (English & Tiếng Việt)
+### 1. ⚡ High-FPS Live Stream & Sub-Millisecond Native Multi-Touch
+- **30–40 FPS Binary Live Stream**: Persistent TCP binary frame streaming rendered off the main thread on a hardware-accelerated `SurfaceView` with zero-allocation bitmap reuse — silky smooth scrolling and gameplay.
+- **Native Multi-Touch (< 1ms Latency)**: Injects real Android `MotionEvent` & `KeyEvent` streams directly via in-process `InputManager.injectInputEvent` (up to 10 simultaneous fingers — real-time drag, hold, joystick, and rapid taps).
+- **Auto-Upright Landscape Games + 1-Tap Rotate**: Automatically detects landscape game rotation (e.g., Free Fire MAX), rotates the display upright with pixel-accurate touch mapping, and provides a 1-tap **`⟳ Rotate`** fullscreen landscape mode.
+
+### 2. 🌐 Full Bilingual UI (English & Tiếng Việt)
 - Prompts you to choose **English** or **Tiếng Việt** cleanly on first launch.
 - Switch between **English** and **Tiếng Việt** anytime with 1 tap from the top bar — updates both the UI and persistent notifications immediately.
 
-### 2. 🖥️ 3 Independent Interactive Virtual Displays
+### 3. 🖥️ 3 Independent Interactive Virtual Displays
 - Creates up to **3 separate Virtual Displays** (`Display #ID` per slot) with a 5-tier adaptive flag engine (`T1-Full14+` → `T5-Minimal`) for broad compatibility across **Android 8 through Android 16** (including strict Android 15/16 `ADD_TRUSTED_DISPLAY` handling).
 - **Fullscreen Interactive Viewer**:
   - Instant top tab switcher for **Screen #1 / Screen #2 / Screen #3**.
@@ -60,12 +65,12 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
   - Quick navigation controls: **Back** · **Apps (launch/switch app directly on that virtual screen)** · **To My Screen (move app to Display #0)** · **Stop (per-screen stop)**.
   - **Smart Battery Saver**: streams live frames (~4.5 FPS) only while you are viewing; pressing Back or Home stops frame encoding completely while **all 3 virtual displays and games stay running in the background**.
 
-### 3. 🔔 Per-Screen Notifications & Immortal WakeLock
+### 4. 🔔 Per-Screen Notifications & Immortal WakeLock
 - **Master WakeLock Notification**: displays active virtual screen count and `(holding wake lock)` status, with instant **Enable/Disable Wake Lock** and **Stop All** actions directly from the notification shade.
 - **1 Dedicated Notification Per Active Virtual Display**: run 1 screen → 1 screen notification; run 2 → 2 notifications; run all 3 → 3 individual notifications (`Virtual Screen #1`, `#2`, `#3`). Tap any notification to jump straight into that live screen, or stop it independently.
 - **Immortal WakeLock Lock-In (`PARTIAL_WAKE_LOCK` + `WifiLock` + Daemon Lock-In)**: while Wake Lock is enabled, all active virtual displays stay alive continuously even with your physical screen off, until you explicitly tap **Stop**.
 
-### 4. 🛡️ Complete No-Root Anti-Kill Stack
+### 5. 🛡️ Complete No-Root Anti-Kill Stack
 - **One-Tap Shizuku Integration** (full `API_V23` + `V3_SUPPORT` compliance with automatic permission prompt).
 - **One-Command ADB Fallback** (works identically without Shizuku via PC ADB or Wireless ADB).
 - **PID & OOM Watchdog**: monitors process health every 3–15s and automatically relaunches any killed or backgrounded app back onto its dedicated `Display #ID`.
@@ -92,7 +97,7 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.1.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
+1. Download **`TriGuard-VScreen-v2.2.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
 2. Install on your Android device (Android 8.0 – 16) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
@@ -118,9 +123,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.1.0`)
+### Official Verification (`v2.2.0`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `e7486b08bde027b6cb426862d2b9e798c3da861986c0c699a23710b9c4f72d26`
+- **APK SHA-256:** `cd29bfe6c9ba4fc6d2e199a4f74f8b36c8dc6071176479fc05739322829e99da`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---
