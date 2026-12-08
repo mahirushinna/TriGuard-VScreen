@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.6.2] - 2026-12-08
+### Fixed
+- **Fixed Fullscreen Viewer Header Jump**: Shortened viewer screen titles to compact **`Screen 1`–`5`** (`Màn 1`–`5`) and locked single-line ellipsizing across the header title, subtitle, and FPS indicator so the top bar never shifts vertically when FPS updates or when switching between screens.
+
 ## [v2.6.1] - 2026-12-08
 ### Security
 - Security update.

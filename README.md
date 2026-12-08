@@ -19,7 +19,7 @@
 </p>
 
 <h3>
-  👉 <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">Download TriGuard VScreen v2.6.1 (.APK)</a> 👈
+  👉 <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">Download TriGuard VScreen v2.6.2 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -47,7 +47,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.6.1)
+## 🚀 Key Features (v2.6.2)
 
 ### 1. 🔗 Exact 1:1 Multi-Screen Gesture Sync
 - **Pixel-Accurate Mirroring (< 1ms Latency)**: Mirrors taps, holds, swipes, joystick drags, multi-touch (up to 10 fingers), Back key, and text input identically across synced virtual displays inside the UID-2000 daemon using exact logical coordinates and shared timestamps.
@@ -109,7 +109,7 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.6.1.apk`** via [**Direct APK Download**](https://triguard-stats.triguard-09d29c.workers.dev/dl/latest) (or from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest)).
+1. Download **`TriGuard-VScreen-v2.6.2.apk`** via [**Direct APK Download**](https://triguard-stats.triguard-09d29c.workers.dev/dl/latest) (or from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest)).
 2. Install on your Android device (Android 8.0 – 16) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
@@ -134,9 +134,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.6.1`)
+### Official Verification (`v2.6.2`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `30ac238ee9b6b0e748e47aeb33325f4e709abc02ac8ee1a9b1cc306a24593c51`
+- **APK SHA-256:** `e0a343da0dae64cdcfc8705e950a9baa5e7df07e10ce548601e5378111db9e4d`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---
