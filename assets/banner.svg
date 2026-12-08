@@ -43,13 +43,13 @@
   <g transform="translate(64, 72)">
     <rect x="0" y="0" width="236" height="32" rx="16" fill="#0F2A22" stroke="#10B981" stroke-width="1.2"/>
     <circle cx="18" cy="16" r="5" fill="#10B981"/>
-    <text x="32" y="21" fill="#34D399" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">3x VIRTUAL DISPLAY · NO-ROOT</text>
+    <text x="32" y="21" fill="#34D399" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">5x VIRTUAL DISPLAY · NO-ROOT</text>
 
     <text x="0" y="96" fill="#F8FAFC" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">TriGuard</text>
     <text x="242" y="96" fill="url(#accentGrad)" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">VScreen</text>
 
-    <text x="0" y="142" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Keep 3 Android Apps &amp; Games Running TOP Simultaneously</text>
-    <text x="0" y="170" fill="#64748B" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16">3 Independent Virtual Displays · Shizuku UID 2000 · Immortal WakeLock</text>
+    <text x="0" y="142" fill="#94A3B8" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">Keep 5 Android Apps &amp; Games Running TOP Simultaneously</text>
+    <text x="0" y="170" fill="#64748B" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16">5 Independent Virtual Displays · FPS Battery Saver · Immortal WakeLock</text>
 
     <g transform="translate(0, 206)">
       <rect x="0" y="0" width="142" height="36" rx="10" fill="#132238" stroke="#284166" stroke-width="1.2"/>
@@ -62,7 +62,7 @@
       <text x="407" y="23" text-anchor="middle" fill="#F59E0B" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700">Android 8 – 16</text>
     </g>
 
-    <text x="0" y="278" fill="#475569" font-family="Consolas, Menlo, monospace" font-size="13">v2.4.0 · High-FPS Stream · Native Multi-Touch · In-App Auto-Update</text>
+    <text x="0" y="278" fill="#475569" font-family="Consolas, Menlo, monospace" font-size="13">v2.5.0 · 5x Virtual Displays · FPS Limiter (5–30 FPS) · Auto-Update</text>
   </g>
 
   <!-- Right Graphic: 3 Independent Virtual Displays -->

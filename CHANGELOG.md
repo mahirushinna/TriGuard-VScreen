@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.5.0] - 2026-12-08
+### Added
+- **5 Independent Virtual Displays**: Expanded from 3 to **5 simultaneous virtual displays** (`VScreen #1` through `VScreen #5`), complete with a compact 5-tab viewer switcher (`VD #1`–`#5`), per-screen controls, and per-screen notifications.
+- **Virtual Display FPS Limiter (Battery Saver)**: Replaced the static virtual display section header with an interactive **FPS Limiter** control (`Normal`, `30`, `20`, `15`, `10`, `5` FPS). Selecting a numeric cap throttles all virtual displays immediately via `VirtualDisplayConfig.setRequestedRefreshRate` (Android 14+), `Surface.setFrameRate` (Android 11+), native `cmd game set --fps` (Android 12+), and paced buffer draining; selecting `Normal` applies zero intervention and restores default FPS automatically.
+- **Automatic Daemon Protocol Upgrade (`PONG 250`)**: Automatically refreshes any running `v2.4.0` daemon to the new 5-screen + FPS-limiter engine.
+
 ## [v2.4.0] - 2026-12-08
 ### Added
 - **Mandatory In-App GitHub Auto-Updater**: Automatically checks `mahirushinna/TriGuard-VScreen` GitHub Releases (with zero-rate-limit redirect fallback) while remaining offline-safe when there is no internet connection.

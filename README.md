@@ -5,7 +5,7 @@
 <br/>
 
 # 🛡️ TriGuard VScreen
-### Run & Keep **3 Android Apps / Games Alive Simultaneously** on **3 Independent Virtual Displays** — Zero Root Required
+### Run & Keep **5 Android Apps / Games Alive Simultaneously** on **5 Independent Virtual Displays** — Zero Root Required
 
 <p>
   <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">
@@ -19,7 +19,7 @@
 </p>
 
 <h3>
-  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.4.0 (.APK)</a> 👈
+  👉 <a href="https://github.com/mahirushinna/TriGuard-VScreen/releases/latest">Download TriGuard VScreen v2.5.0 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -30,14 +30,15 @@
 
 On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switching away from a game or locking your phone immediately demotes the app to background (`BG` / `CACHED`) where Android's Low Memory Killer (LMK), Doze mode, and OEM battery managers aggressively **kill it**.
 
-**TriGuard VScreen** solves this **without Root** by spinning up **3 independent system-level Virtual Displays (UID 2000)** via **Shizuku**, keeping **all 3 selected apps/games in active `TOP / RESUMED` multi-resume state simultaneously**, reinforced by an **Immortal WakeLock** and an automatic **PID/OOM Watchdog**.
+**TriGuard VScreen** solves this **without Root** by spinning up **5 independent system-level Virtual Displays (UID 2000)** via **Shizuku**, keeping **all 5 selected apps/games in active `TOP / RESUMED` multi-resume state simultaneously**, reinforced by a **Battery-Saving Virtual Display FPS Limiter**, an **Immortal WakeLock**, and an automatic **PID/OOM Watchdog**.
 
-| Feature | Standard Background | Single Virtual Display | 🛡️ **TriGuard VScreen (3x VScreen)** |
+| Feature | Standard Background | Single Virtual Display | 🛡️ **TriGuard VScreen (5x VScreen)** |
 | :--- | :---: | :---: | :---: |
 | No Root Required | ✅ | ✅ | ✅ |
-| Apps kept in active `TOP` state simultaneously | 1 (physical screen) | 1 | **3 independent apps at once** |
+| Apps kept in active `TOP` state simultaneously | 1 (physical screen) | 1 | **5 independent apps at once** |
 | Keeps running after leaving viewer or locking screen | ❌ | ✅ | ✅ |
-| Live interactive viewer (Tap, Swipe, Text, Switch) | ❌ | ✅ | ✅ (**Instant switch #1 / #2 / #3**) |
+| Live interactive viewer (Tap, Swipe, Text, Switch) | ❌ | ✅ | ✅ (**Instant switch #1 – #5**) |
+| Virtual Display FPS Limiter (Battery Saver) | ❌ | ❌ | ✅ (**Normal / 30 / 20 / 15 / 10 / 5 FPS**) |
 | Notification bar WakeLock + per-screen notifications | ❌ | 1 notification | **1 WakeLock + N per active screen** |
 | Automatic recovery if an app crashes or gets killed | ❌ | Limited | ✅ (**Continuous PID & OOM Watchdog**) |
 | Doze / AppOps / Standby Bucket / Phantom Process fix | ❌ | ❌ | ✅ (**All applied automatically**) |
@@ -45,42 +46,44 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.4.0)
+## 🚀 Key Features (v2.5.0)
 
-### 1. ⚡ High-FPS Live Stream & Sub-Millisecond Native Multi-Touch
+### 1. 🔋 Virtual Display FPS Limiter (Battery Saver) & 5 Independent Screens
+- **5 Independent Virtual Displays**: Run and keep up to **5 apps/games simultaneously** in active `TOP` state (`VScreen #1` through `VScreen #5`), each with its own `Display #ID`, independent controls, and dedicated notification.
+- **Global Virtual Display FPS Cap (`Normal` / `30` / `20` / `15` / `10` / `5` FPS)**:
+  - Choose **`Normal`** for zero intervention (full default FPS).
+  - Select **`30` / `20` / `15` / `10` / `5` FPS** to throttle **all virtual displays** immediately to save battery and cut GPU/CPU heat (using native `VirtualDisplayConfig.setRequestedRefreshRate`, `Surface.setFrameRate`, Android 12+ `cmd game set --fps`, and consumer pacing). Automatically restores normal FPS when switched back to `Normal`, moved to the main screen, or stopped.
+
+### 2. ⚡ High-FPS Live Stream & Sub-Millisecond Native Multi-Touch
 - **30–40 FPS Binary Live Stream**: Persistent TCP binary frame streaming rendered off the main thread on a hardware-accelerated `SurfaceView` with zero-allocation bitmap reuse — silky smooth scrolling and gameplay.
 - **Native Multi-Touch (< 1ms Latency)**: Injects real Android `MotionEvent` & `KeyEvent` streams directly via in-process `InputManager.injectInputEvent` (up to 10 simultaneous fingers — real-time drag, hold, joystick, and rapid taps).
 - **Auto-Upright Landscape Games + 1-Tap Rotate**: Automatically detects landscape game rotation (e.g., Free Fire MAX), rotates the display upright with pixel-accurate touch mapping, and provides a 1-tap **`⟳ Rotate`** fullscreen landscape mode.
-- **Mute Virtual Screens Only (`🔇` / `🔊`)**: Silence all virtual displays—or mute individual Screens #1/#2/#3—using per-app `PLAY_AUDIO` + `TAKE_AUDIO_FOCUS` isolation without affecting TikTok, YouTube, Spotify, or calls on your main screen. Audio is automatically restored when unmuted, moved to the main display, or stopped.
+- **Mute Virtual Screens Only (`🔇` / `🔊`)**: Silence all virtual displays—or mute individual Screens #1–#5—using per-app `PLAY_AUDIO` + `TAKE_AUDIO_FOCUS` isolation without affecting TikTok, YouTube, Spotify, or calls on your main screen. Audio is automatically restored when unmuted, moved to the main display, or stopped.
 
-### 2. 🔄 Forced In-App Auto-Updater (GitHub Releases)
+### 3. 🔄 Forced In-App Auto-Updater (GitHub Releases)
 - **Automatic Update Check**: Detects new official releases on GitHub automatically (with redirect fallback for zero API rate-limit issues) while remaining completely offline-safe when no internet is available.
 - **Mandatory Update Enforcement**: When a newer release is published, users are prompted with a non-dismissible update dialog showing the new version and changelog.
 - **1-Tap In-App Download & Update**: Downloads the verified `.apk` directly inside the app with live progress and launches Android's native `PackageInstaller` update prompt (automatically resumes installation as soon as *Install unknown apps* permission is granted).
 
-### 3. 🌐 Full Bilingual UI (English & Tiếng Việt)
+### 4. 🌐 Full Bilingual UI (English & Tiếng Việt)
 - Clean one-time first-launch setup lets you choose **English** or **Tiếng Việt** permanently across all screens, controls, and notifications.
 
-### 4. 🖥️ 3 Independent Interactive Virtual Displays
-- Creates up to **3 separate Virtual Displays** (`Display #ID` per slot) with a 5-tier adaptive flag engine (`T1-Full14+` → `T5-Minimal`) for broad compatibility across **Android 8 through Android 16** (including strict Android 15/16 `ADD_TRUSTED_DISPLAY` handling).
+### 5. 🖥️ Fullscreen Interactive Viewer & Per-Screen Notifications
+- Creates up to **5 separate Virtual Displays** (`Display #ID` per slot) with a 5-tier adaptive flag engine (`T1-Full14+` → `T5-Minimal`) for broad compatibility across **Android 8 through Android 16** (including strict Android 15/16 `ADD_TRUSTED_DISPLAY` handling).
 - **Fullscreen Interactive Viewer**:
-  - Instant top tab switcher for **Screen #1 / Screen #2 / Screen #3**.
+  - Instant top tab switcher for **VD #1 / #2 / #3 / #4 / #5**.
   - Aspect-accurate **Tap** and **Swipe/Scroll** gesture injection.
   - Direct **Text Input + Enter** bar for typing into focused fields inside games/apps.
   - Quick navigation controls: **Back** · **Apps (launch/switch app directly on that virtual screen)** · **To My Screen (move app to Display #0)** · **Stop (per-screen stop)**.
-  - **Smart Battery Saver**: streams live frames (30–40 FPS) only while you are viewing; pressing Back or Home stops frame encoding completely while **all 3 virtual displays and games stay running in the background**.
-
-### 5. 🔔 Per-Screen Notifications & Immortal WakeLock
-- **Master WakeLock Notification**: displays active virtual screen count and `(holding wake lock)` status, with instant **Enable/Disable Wake Lock** and **Stop All** actions directly from the notification shade.
-- **1 Dedicated Notification Per Active Virtual Display**: run 1 screen → 1 screen notification; run 2 → 2 notifications; run all 3 → 3 individual notifications (`Virtual Screen #1`, `#2`, `#3`). Tap any notification to jump straight into that live screen, or stop it independently.
-- **Immortal WakeLock Lock-In (`PARTIAL_WAKE_LOCK` + `WifiLock` + Daemon Lock-In)**: while Wake Lock is enabled, all active virtual displays stay alive continuously even with your physical screen off, until you explicitly tap **Stop**.
+  - **Smart Battery Saver**: streams live frames only while you are viewing; pressing Back or Home stops frame encoding completely while **all 5 virtual displays and games stay running in the background**.
+- **Master WakeLock Notification & 1 Notification Per Active Screen (`#1`–`#5`)**: toggle Wake Lock or Stop All directly from the notification shade, or tap any screen's notification to jump straight into it.
 
 ### 6. 🛡️ Complete No-Root Anti-Kill Stack
 - **One-Tap Shizuku Integration** (full `API_V23` + `V3_SUPPORT` compliance with automatic permission prompt).
 - **PID & OOM Watchdog**: monitors process health every 3–15s and automatically relaunches any killed or backgrounded app back onto its dedicated `Display #ID`.
 - **Automatic System Exemptions**: `cmd deviceidle whitelist`, `appops RUN_IN_BACKGROUND / RUN_ANY_IN_BACKGROUND / WAKE_LOCK allow`, `am set-standby-bucket active`, and **Android 12+ Phantom Process Killer** mitigation.
 - **Clean Lifecycle & 12s Heartbeat Guard**: automatically stops background relaunches when TriGuard is swiped from Recents, with an optional **Detached Daemon** toggle if you want background persistence without the app process.
-- **Local Fallback Layers**: `ForegroundService (specialUse)`, Local 3x Presentation VirtualDisplays, draggable Floating Status Pill overlay, optional Accessibility Watchdog, and `BOOT_COMPLETED` auto-restore.
+- **Local Fallback Layers**: `ForegroundService (specialUse)`, Local 5x Presentation VirtualDisplays, draggable Floating Status Pill overlay, optional Accessibility Watchdog, and `BOOT_COMPLETED` auto-restore.
 
 ---
 
@@ -92,7 +95,7 @@ flowchart LR
     FGS["GuardForegroundService (WakeLock + WifiLock + Per-Screen Notifications)"] --> D
     D --> VD1["VirtualDisplay #1 → App / Game 1 (TOP)"]
     D --> VD2["VirtualDisplay #2 → App / Game 2 (TOP)"]
-    D --> VD3["VirtualDisplay #3 → App / Game 3 (TOP)"]
+    D --> VD3["VirtualDisplay #3 – #5 → Apps / Games 3–5 (TOP)"]
     D -->|"Watchdog PID/OOM + Whitelist"| W["Auto-Recover & Anti-Kill"]
 ```
 
@@ -101,7 +104,7 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.4.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
+1. Download **`TriGuard-VScreen-v2.5.0.apk`** from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest).
 2. Install on your Android device (Android 8.0 – 16) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
@@ -110,10 +113,11 @@ flowchart LR
    - Return to **TriGuard VScreen** → tap **GRANT SHIZUKU PERMISSION NOW** → select **Allow**.
 2. Tap **Ignore Battery** and **Allow Notif** on the top status chip bar.
 
-### Step 3: Pick 3 Apps & Launch
-1. Assign up to **3 apps/games** to **VScreen #1**, **VScreen #2**, and **VScreen #3**.
-2. Tap **START 3 VIRTUAL DISPLAYS** (or launch any screen individually with **Open Screen #1/#2/#3**).
-3. Keep **Wake Lock** enabled — you can freely leave the viewer or turn off your physical screen while all 3 apps stay alive with individual notifications.
+### Step 3: Pick Up to 5 Apps, Choose FPS & Launch
+1. Select your desired **Virtual Display FPS** (`Normal`, `30`, `20`, `15`, `10`, or `5` FPS) for battery savings.
+2. Assign up to **5 apps/games** to **VScreen #1** through **VScreen #5**.
+3. Tap **START 5 VIRTUAL DISPLAYS** (or launch any screen individually with **Open Screen #1–#5**).
+4. Keep **Wake Lock** enabled — you can freely leave the viewer or turn off your physical screen while all 5 apps stay alive with individual notifications.
 
 ---
 
@@ -125,9 +129,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.4.0`)
+### Official Verification (`v2.5.0`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `df1ad0320ddf8b419d5d5ffaf6add1e8601ca43d0280cb5470c9eb282097cfa0`
+- **APK SHA-256:** `500fca1ac91a2f3ef447414638a35356addf3101c9bf3645ddad94611c479d9b`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---
@@ -135,9 +139,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 ## ❓ Frequently Asked Questions (FAQ)
 
 <details>
-<summary><b>1. Do my 3 games stay alive if I leave the Virtual Screen viewer or lock my phone?</b></summary>
+<summary><b>1. Do my 5 games stay alive if I leave the Virtual Screen viewer or lock my phone?</b></summary>
 <br/>
-<b>Yes.</b> With <b>Wake Lock</b> and <b>Detached Daemon</b> enabled, all 3 virtual displays run independently at UID 2000 alongside <code>PARTIAL_WAKE_LOCK</code> + <code>WifiLock</code>. You can switch to any other app or turn off your physical screen—your virtual screens remain active until you explicitly tap <b>Stop</b>.
+<b>Yes.</b> With <b>Wake Lock</b> enabled, all 5 virtual displays run independently at UID 2000 alongside <code>PARTIAL_WAKE_LOCK</code> + <code>WifiLock</code>. You can switch to any other app or turn off your physical screen—your virtual screens remain active until you explicitly tap <b>Stop</b>.
 </details>
 
 <details>
