@@ -1,5 +1,14 @@
 # Changelog
 
+## [v2.7.0] - 2026-12-09
+### Performance, Thermal & Battery Optimization
+- **Zero-Readback Idle Surface Swapping**: Automatically hot-swaps each virtual display's surface to a GPU-only opaque sink (`ImageFormat.PRIVATE` + `HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE`) whenever the fullscreen viewer is closed and dashboard previews are inactive — eliminating continuous GPU→CPU detiling/readback, Bitmap copying, and background JPEG compression while keeping all AFK games active in `STATE_ON / TOP`.
+- **Multi-Layer FPS Limiter + Battery Game Mode + GPU Render Downscale**: Upgraded live FPS limiting with `Surface.setFrameRate(..., CHANGE_FRAME_RATE_ALWAYS)` (Android 12+), `device_config put game_overlay`, and `cmd game set --mode battery --fps --downscale` — automatically pairing **`0.7×`** GPU render downscaling at `15 FPS` and **`0.5×`** at `10 / 5 FPS` for cooler temperatures and longer battery life, with full automatic cleanup on reset, stop, or move to main display.
+- **Ultra-Cool Resolution Preset (`270×480`) & Lighter Default (`360×640`)**: Added a fixed `270×480@120dpi (Cool)` preset (4× fewer pixels than `540×960`) and updated the default resolution to `360×640@160dpi` without disruptive live resizing.
+- **Ultra-Light Pure-Java Watchdog**: Removed the forced 4-second `dumpsys activity activities` + `pidof` loop under Wake Lock. Now respects user intervals (`5s / 10s / 15s / 30s / 60s`, default `15s`), reads `/proc/<pid>/cmdline` + `oom_score_adj` directly in Java (0 shell forks in steady state), filters `dumpsys` lazily only when needed or on a 60s sanity check, and spaces whitelist refreshes to 15 minutes.
+- **Adaptive Background Service & Cool Defaults**: Slows TCP status polling to `10s` (background screen on) / `15s` (screen off) with a `35s` daemon heartbeat guard, caches app labels and diffs notification content (zero redundant `NotificationManager.notify` IPCs while steady), and sets **Dashboard Mini Previews** and **Wi-Fi Low-Latency Lock** (`WIFI_MODE_FULL_LOW_LATENCY`) OFF by default to keep CPU, GPU, and Wi-Fi modem cool.
+- **Automatic Daemon Protocol Upgrade (`PONG 270`)**: Automatically replaces older `v2.6.x` daemon instances upon install.
+
 ## [v2.6.3] - 2026-12-08
 ### Fixed
 - **Fixed Main-Screen Multitasking / Recents Glitch (ColorOS / RealmeUI / OxygenOS / Android 14–16)**: Isolated virtual displays cleanly from Display #0 by enabling `FLAG_OWN_FOCUS` + `FLAG_OWN_DISPLAY_GROUP` (`T1-Iso14+`) while removing `FLAG_SHOULD_SHOW_SYSTEM_DECORATIONS`, `FLAG_PRESENTATION`, and `FLAG_DEVICE_DISPLAY_GROUP` so landscape games on virtual displays never rotate or break Recents gestures on your main phone screen.
