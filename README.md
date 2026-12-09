@@ -11,7 +11,7 @@
   <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">
     <img src="https://img.shields.io/github/v/release/mahirushinna/TriGuard-VScreen?style=for-the-badge&color=10B981&label=Download%20APK" alt="Latest Release"/>
   </a>
-  <img src="https://img.shields.io/badge/Android-8.0%20%E2%80%93%2016-38BDF8?style=for-the-badge&logo=android&logoColor=white" alt="Android 8-16"/>
+  <img src="https://img.shields.io/badge/Android-8.0%20%E2%80%93%2017-38BDF8?style=for-the-badge&logo=android&logoColor=white" alt="Android 8-17"/>
   <img src="https://img.shields.io/badge/Root-Not%20Required-0EA5E9?style=for-the-badge" alt="No Root"/>
   <img src="https://img.shields.io/badge/Shizuku-UID%202000-F59E0B?style=for-the-badge" alt="Shizuku UID 2000"/>
   <img src="https://img.shields.io/badge/Languages-English%20%7C%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-8B5CF6?style=for-the-badge" alt="Bilingual"/>
@@ -19,7 +19,7 @@
 </p>
 
 <h3>
-  👉 <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">Download TriGuard VScreen v2.7.0 (.APK)</a> 👈
+  👉 <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">Download TriGuard VScreen v2.8.0 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -47,7 +47,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.7.0)
+## 🚀 Key Features (v2.8.0)
 
 ### 1. 🔗 Exact 1:1 Multi-Screen Gesture Sync
 - **Pixel-Accurate Mirroring (< 1ms Latency)**: Mirrors taps, holds, swipes, joystick drags, multi-touch (up to 10 fingers), Back key, and text input identically across synced virtual displays inside the UID-2000 daemon using exact logical coordinates and shared timestamps.
@@ -59,12 +59,14 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 - **Multi-Layer FPS Limiter + Battery Game Mode + GPU Render Downscale (`Normal` / `30` / `20` / `15` / `10` / `5` FPS)**:
   - Choose **`Normal`** for zero intervention (full default FPS).
   - Select **`30` / `20` / `15` / `10` / `5` FPS** to throttle **all virtual displays** immediately via `VirtualDisplayConfig.setRequestedRefreshRate`, `Surface.setFrameRate(..., CHANGE_FRAME_RATE_ALWAYS)`, Android 12+ `cmd game set --mode battery --fps`, and `game_overlay` — plus automatic GPU render downscaling (**`0.7×`** at `15 FPS`, **`0.5×`** at `10 / 5 FPS`) for dramatically lower heat and battery drain. Restores normal FPS and scale automatically when reset, moved to the main screen, or stopped.
-- **Ultra-Cool Resolution Presets**: Ships with balanced **`360×640`** default plus an **`270×480 (Cool)`** ultra-light preset (4× fewer pixels than `540×960`), alongside `540×960` and `720×1280` HD.
+- **Ultra-Cool 16px-Aligned Resolution Presets**: Ships with balanced **`368×640`** default plus an **`272×480 (Cool)`** ultra-light preset (4× fewer pixels than `544×960`), alongside `544×960` and `720×1280` HD — all 16px-aligned for zero-copy hardware video encoding.
 
-### 3. ⚡ High-FPS Live Stream & Sub-Millisecond Native Multi-Touch
-- **30–40 FPS Binary Live Stream**: Persistent TCP binary frame streaming rendered off the main thread on a hardware-accelerated `SurfaceView` with zero-allocation bitmap reuse — silky smooth scrolling and gameplay.
+### 3. ⚡ Zero-Copy Hardware HEVC / H.264 60 FPS Live Stream & Snapdragon Flagship Engine
+- **Scrcpy-Style Hardware MediaCodec Pipeline (Up to 60 FPS)**: Directly connects the active Virtual Display to your device's hardware video encoder (`COLOR_FormatSurface`) and decodes straight onto a hardware-accelerated `TextureView` GPU surface — eliminating CPU Bitmap copying and JPEG compression during live viewing, with automatic JPEG fallback on legacy devices.
+- **Qualcomm Snapdragon 8-Series VPU & Scheduler Tuning (`8 Gen 2`, `8 Gen 3`, `8s Gen 4`, `8 Elite`, `8 Gen 5`, `8 Elite Gen 5`)**: Automatically selects Qualcomm's dedicated Codec2 Venus VPU (`c2.qti.hevc.*` / `c2.qti.avc.*`), prioritizes Hardware **HEVC (H.265)** (~35% lower bandwidth & cooler VPU thermals), sets exact `KEY_OPERATING_RATE` + `VBR` + `0 B-frames` + QTI low-latency decoding, pins background daemon/watchdog threads to efficiency cores (`THREAD_PRIORITY_BACKGROUND`) so Oryon/Cortex-X Prime cores stay asleep, and matches flagship **LTPO 120Hz/144Hz** display refresh rates to the stream FPS.
+- **Android 16 & Android 17 (API 36–37) Ready + Live Thermal HAL Guard**: Uses `VirtualDisplayConfig.setHomeSupported(false)` and `--windowingMode 1` fullscreen enforcement so Android 16/17 Desktop Windowing never shrinks games into floating windows, plus live Thermal HAL monitoring (`❄️ Cool` / `🌡️ Warm` / `🔥 Hot`) that gracefully reduces live stream load under elevated heat.
 - **Native Multi-Touch (< 1ms Latency)**: Injects real Android `MotionEvent` & `KeyEvent` streams directly via in-process `InputManager.injectInputEvent` (up to 10 simultaneous fingers — real-time drag, hold, joystick, and rapid taps).
-- **Auto-Upright Landscape Games + 1-Tap Rotate**: Automatically detects landscape game rotation (e.g., Free Fire MAX), rotates the display upright with pixel-accurate touch mapping, and provides a 1-tap **`⟳ Rotate`** fullscreen landscape mode.
+- **Auto-Upright Landscape Games + 1-Tap Rotate**: Automatically detects landscape game rotation (e.g., Free Fire MAX), rotates the display upright via hardware GPU `TextureView` matrix transform with pixel-accurate touch mapping, and provides a 1-tap **`⟳ Rotate`** fullscreen landscape mode.
 - **Mute Virtual Screens Only (`🔇` / `🔊`)**: Silence all virtual displays—or mute individual Screens #1–#5—using per-app `PLAY_AUDIO` + `TAKE_AUDIO_FOCUS` isolation without affecting TikTok, YouTube, Spotify, or calls on your main screen. Audio is automatically restored when unmuted, moved to the main display, or stopped.
 
 ### 4. 🔄 Forced In-App Auto-Updater (GitHub Releases)
@@ -112,8 +114,8 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.7.0.apk`** via [**Direct APK Download**](https://triguard-stats.triguard-09d29c.workers.dev/dl/latest) (or from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest)).
-2. Install on your Android device (Android 8.0 – 16) and select **English** or **Tiếng Việt** on launch.
+1. Download **`TriGuard-VScreen-v2.8.0.apk`** via [**Direct APK Download**](https://triguard-stats.triguard-09d29c.workers.dev/dl/latest) (or from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest)).
+2. Install on your Android device (Android 8.0 – 17) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
 1. **Grant Shizuku**:
@@ -137,9 +139,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.7.0`)
+### Official Verification (`v2.8.0`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `de90f2d1b74a99acb8b5fb819c0f8b64219cd8477e052008574dce6b5c96cf24`
+- **APK SHA-256:** `425bdcaea48283b0c3f9d6171e189d052a83e8efca04d982dc9dafd7e35bfb20`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---

@@ -1,5 +1,13 @@
 # Changelog
 
+## [v2.8.0] - 2026-12-09
+### Added & Optimized
+- **Zero-Copy Hardware HEVC / H.264 60 FPS Live Viewer (`MediaCodec` + `TextureView`)**: Upgraded live virtual screen viewing from CPU JPEG encoding to a scrcpy-style zero-copy hardware video pipeline (`VirtualDisplay` → `MediaCodec COLOR_FormatSurface` → TCP → Hardware Decoder → GPU `TextureView` with hardware `Matrix` auto-rotation & 1:1 touch mapping), with seamless automatic JPEG fallback on legacy devices and instant return to the zero-readback `ImageFormat.PRIVATE` idle sink on viewer close.
+- **Snapdragon Flagship Hardware Engine (`8 Gen 2`, `8 Gen 3`, `8s Gen 4`, `8 Elite`, `8 Gen 5`, `8 Elite Gen 5`)**: Added SoC capability detection prioritizing Qualcomm's dedicated Codec2 VPU (`c2.qti.hevc.*` / `c2.qti.avc.*`), hardware **HEVC (H.265)** (~35% lower bandwidth and cooler VPU thermals), exact `KEY_OPERATING_RATE` + `VBR` + `0 B-frames` + QTI low-latency decoding (`vendor.qti-ext-dec-low-latency.enable`), efficiency-core thread pinning (`THREAD_PRIORITY_BACKGROUND`) for background daemon/watchdog workers so Oryon/Cortex-X Prime cores stay asleep, and adaptive **LTPO 120Hz/144Hz** display refresh-rate matching while viewing.
+- **Android 16 & Android 17 (API 36–37) Hardening**: Added `VirtualDisplayConfig.setHomeSupported(false)` reflection handling and `--windowingMode 1` (`FULLSCREEN`) launch enforcement (with safe fallback) so Android 16/17 Desktop Windowing never shrinks virtual-display games into floating windows.
+- **Live Thermal HAL Monitoring & Adaptive Protection**: Displays detected SoC + live Thermal HAL status (`❄️ Cool` / `🌡️ Warm` / `🔥 Hot`) on the Dashboard and automatically trims live bitrate/FPS and stretches periodic watchdog verification when elevated device heat (`SEVERE`+) is detected.
+- **16px-Aligned Resolution Presets (`272×480`, `368×640`, `544×960`, `720×1280`) & Auto Daemon Upgrade (`PONG 281`)**: Eliminates stride padding and GPU resampling for sharper hardware video and automatically refreshes older `v2.7.x` daemons.
+
 ## [v2.7.0] - 2026-12-09
 ### Performance, Thermal & Battery Optimization
 - **Zero-Readback Idle Surface Swapping**: Automatically hot-swaps each virtual display's surface to a GPU-only opaque sink (`ImageFormat.PRIVATE` + `HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE`) whenever the fullscreen viewer is closed and dashboard previews are inactive — eliminating continuous GPU→CPU detiling/readback, Bitmap copying, and background JPEG compression while keeping all AFK games active in `STATE_ON / TOP`.
