@@ -19,7 +19,7 @@
 </p>
 
 <h3>
-  👉 <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">Download TriGuard VScreen v2.8.0 (.APK)</a> 👈
+  👉 <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">Download TriGuard VScreen v2.8.3 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -47,7 +47,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.8.0)
+## 🚀 Key Features (v2.8.3)
 
 ### 1. 🔗 Exact 1:1 Multi-Screen Gesture Sync
 - **Pixel-Accurate Mirroring (< 1ms Latency)**: Mirrors taps, holds, swipes, joystick drags, multi-touch (up to 10 fingers), Back key, and text input identically across synced virtual displays inside the UID-2000 daemon using exact logical coordinates and shared timestamps.
@@ -56,9 +56,9 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 ### 2. ❄️ Deep Thermal & Battery Engine + 5 Independent Virtual Displays
 - **5 Independent Virtual Displays**: Run and keep up to **5 apps/games simultaneously** in active `TOP` state (`VScreen #1` through `VScreen #5`), each with its own `Display #ID`, independent controls, and dedicated notification.
 - **Zero-Readback Idle Surface Swapping**: When you close the viewer or lock your phone, each virtual display hot-swaps its output surface to a GPU-only opaque sink (`ImageFormat.PRIVATE` + `USAGE_GPU_SAMPLED_IMAGE`) — keeping every game active in `STATE_ON / TOP` with **zero GPU→CPU readback, zero Bitmap allocation, and zero background JPEG encoding**.
-- **Multi-Layer FPS Limiter + Battery Game Mode + GPU Render Downscale (`Normal` / `30` / `20` / `15` / `10` / `5` FPS)**:
+- **Safe Multi-Layer FPS Limiter (`Normal` / `30` / `20` / `15` / `10` / `5` FPS)**:
   - Choose **`Normal`** for zero intervention (full default FPS).
-  - Select **`30` / `20` / `15` / `10` / `5` FPS** to throttle **all virtual displays** immediately via `VirtualDisplayConfig.setRequestedRefreshRate`, `Surface.setFrameRate(..., CHANGE_FRAME_RATE_ALWAYS)`, Android 12+ `cmd game set --mode battery --fps`, and `game_overlay` — plus automatic GPU render downscaling (**`0.7×`** at `15 FPS`, **`0.5×`** at `10 / 5 FPS`) for dramatically lower heat and battery drain. Restores normal FPS and scale automatically when reset, moved to the main screen, or stopped.
+  - Select **`30` / `20` / `15` / `10` / `5` FPS** to throttle **all virtual displays** immediately via `VirtualDisplayConfig.setRequestedRefreshRate`, `Surface.setFrameRate(..., CHANGE_FRAME_RATE_ALWAYS)`, and Android 12+ `cmd game set --fps` — keeping Game Mode in `standard` without viewport downscaling so games stay sharp and never trigger OEM aggressive background-freeze modes. Restores normal FPS automatically when reset, moved to the main screen, or stopped.
 - **Ultra-Cool 16px-Aligned Resolution Presets**: Ships with balanced **`368×640`** default plus an **`272×480 (Cool)`** ultra-light preset (4× fewer pixels than `544×960`), alongside `544×960` and `720×1280` HD — all 16px-aligned for zero-copy hardware video encoding.
 
 ### 3. ⚡ Zero-Copy Hardware HEVC / H.264 60 FPS Live Stream & Snapdragon Flagship Engine
@@ -89,10 +89,10 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ### 7. 🛡️ Complete No-Root Anti-Kill Stack
 - **One-Tap Shizuku Integration** (full `API_V23` + `V3_SUPPORT` compliance with automatic permission prompt).
-- **Ultra-Light Pure-Java Watchdog**: Monitors process liveness directly via `/proc/<pid>/cmdline` and `oom_score_adj` (zero shell spawns in steady state), respects configurable `5s–60s` intervals (default `15s`), and automatically relaunches any killed or backgrounded app back onto its dedicated `Display #ID`.
-- **Adaptive Background Service**: Scales polling down to `10s` (screen on) / `15s` (screen off), suppresses redundant notification updates, and keeps the Wi-Fi low-latency lock and dashboard mini-previews OFF by default for cooler thermals and longer battery life.
-- **Automatic System Exemptions**: `cmd deviceidle whitelist`, `appops RUN_IN_BACKGROUND / RUN_ANY_IN_BACKGROUND / WAKE_LOCK allow`, `am set-standby-bucket active`, and **Android 12+ Phantom Process Killer** mitigation.
-- **Clean Lifecycle & 35s Heartbeat Guard**: automatically stops background relaunches when TriGuard is swiped from Recents, with an optional **Detached Daemon** toggle if you want background persistence without the app process.
+- **Anti-Freeze & Render-Stall Auto-Heal Watchdog**: Monitors process liveness (`/proc/<pid>/cmdline`, `oom_score_adj`), kernel freezer states (`/proc/<pid>/stat` + `wchan`), and live frame heartbeat (`lastRenderedFrameMs`) directly in pure Java — automatically unfreezing or cleanly restarting any stalled/frozen app onto its dedicated `Display #ID`, with full Android 12–17 `cached_apps_freezer`, `SYSTEM_EXEMPT_FROM_POWER_RESTRICTIONS`, `SYSTEM_EXEMPT_FROM_HIBERNATION`, `set-inactive false`, and `app_hibernation` exemptions.
+- **Adaptive Background Service**: Scales polling down to `8s` (screen on) / `12s` (screen off), suppresses redundant notification updates, and keeps the Wi-Fi low-latency lock and dashboard mini-previews OFF by default for cooler thermals and longer battery life.
+- **Automatic System Exemptions**: `cmd deviceidle whitelist`, `tempwhitelist`, `appops RUN_IN_BACKGROUND / RUN_ANY_IN_BACKGROUND / WAKE_LOCK / START_FOREGROUND / SYSTEM_EXEMPT_* allow`, `am set-standby-bucket active`, and **Android 12+ Phantom Process Killer + Cached App Freezer** mitigation.
+- **Clean Lifecycle & 60s WakeLock Heartbeat Guard**: automatically stops background relaunches when TriGuard is swiped from Recents (35s guard when WakeLock is off; generous 60s tolerance under WakeLock against OEM Doze jitter), with an optional **Detached Daemon** toggle if you want background persistence without the app process.
 - **Local Fallback Layers**: `ForegroundService (specialUse)`, Local 5x Presentation VirtualDisplays, draggable Floating Status Pill overlay, optional Accessibility Watchdog, and `BOOT_COMPLETED` auto-restore.
 
 ---
@@ -114,7 +114,7 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.8.0.apk`** via [**Direct APK Download**](https://triguard-stats.triguard-09d29c.workers.dev/dl/latest) (or from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest)).
+1. Download **`TriGuard-VScreen-v2.8.3.apk`** via [**Direct APK Download**](https://triguard-stats.triguard-09d29c.workers.dev/dl/latest) (or from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest)).
 2. Install on your Android device (Android 8.0 – 17) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
@@ -139,9 +139,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.8.0`)
+### Official Verification (`v2.8.3`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `425bdcaea48283b0c3f9d6171e189d052a83e8efca04d982dc9dafd7e35bfb20`
+- **APK SHA-256:** `7043b1f43acf1e64d76a0cfad6de5454561ad2e56602b9260e28f9ff80499b1a`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---
