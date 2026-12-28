@@ -19,7 +19,7 @@
 </p>
 
 <h3>
-  👉 <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">Download TriGuard VScreen v2.8.3 (.APK)</a> 👈
+  👉 <a href="https://triguard-stats.triguard-09d29c.workers.dev/dl/latest">Download TriGuard VScreen v2.8.5 (.APK)</a> 👈
 </h3>
 
 </div>
@@ -28,7 +28,7 @@
 
 ## ✨ Why TriGuard VScreen?
 
-On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switching away from a game or locking your phone immediately demotes the app to background (`BG` / `CACHED`) where Android's Low Memory Killer (LMK), Doze mode, and OEM battery managers aggressively **kill it**.
+On modern Android (OriginOS, ColorOS, HyperOS, MIUI, OneUI, Stock Android 12–17), switching away from a game or locking your phone immediately demotes the app to background (`BG` / `CACHED`) where Android's Low Memory Killer (LMK), Doze mode, and OEM battery managers aggressively **kill it**.
 
 **TriGuard VScreen** solves this **without Root** by spinning up **5 independent system-level Virtual Displays (UID 2000)** via **Shizuku**, keeping **all 5 selected apps/games in active `TOP / RESUMED` multi-resume state simultaneously**, reinforced by a **Battery-Saving Virtual Display FPS Limiter**, an **Immortal WakeLock**, and an automatic **PID/OOM Watchdog**.
 
@@ -47,7 +47,7 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ---
 
-## 🚀 Key Features (v2.8.3)
+## 🚀 Key Features (v2.8.5)
 
 ### 1. 🔗 Exact 1:1 Multi-Screen Gesture Sync
 - **Pixel-Accurate Mirroring (< 1ms Latency)**: Mirrors taps, holds, swipes, joystick drags, multi-touch (up to 10 fingers), Back key, and text input identically across synced virtual displays inside the UID-2000 daemon using exact logical coordinates and shared timestamps.
@@ -61,9 +61,10 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
   - Select **`30` / `20` / `15` / `10` / `5` FPS** to throttle **all virtual displays** immediately via `VirtualDisplayConfig.setRequestedRefreshRate`, `Surface.setFrameRate(..., CHANGE_FRAME_RATE_ALWAYS)`, and Android 12+ `cmd game set --fps` — keeping Game Mode in `standard` without viewport downscaling so games stay sharp and never trigger OEM aggressive background-freeze modes. Restores normal FPS automatically when reset, moved to the main screen, or stopped.
 - **Ultra-Cool 16px-Aligned Resolution Presets**: Ships with balanced **`368×640`** default plus an **`272×480 (Cool)`** ultra-light preset (4× fewer pixels than `544×960`), alongside `544×960` and `720×1280` HD — all 16px-aligned for zero-copy hardware video encoding.
 
-### 3. ⚡ Zero-Copy Hardware HEVC / H.264 60 FPS Live Stream & Snapdragon Flagship Engine
-- **Scrcpy-Style Hardware MediaCodec Pipeline (Up to 60 FPS)**: Directly connects the active Virtual Display to your device's hardware video encoder (`COLOR_FormatSurface`) and decodes straight onto a hardware-accelerated `TextureView` GPU surface — eliminating CPU Bitmap copying and JPEG compression during live viewing, with automatic JPEG fallback on legacy devices.
-- **Qualcomm Snapdragon 8-Series VPU & Scheduler Tuning (`8 Gen 2`, `8 Gen 3`, `8s Gen 4`, `8 Elite`, `8 Gen 5`, `8 Elite Gen 5`)**: Automatically selects Qualcomm's dedicated Codec2 Venus VPU (`c2.qti.hevc.*` / `c2.qti.avc.*`), prioritizes Hardware **HEVC (H.265)** (~35% lower bandwidth & cooler VPU thermals), sets exact `KEY_OPERATING_RATE` + `VBR` + `0 B-frames` + QTI low-latency decoding, pins background daemon/watchdog threads to efficiency cores (`THREAD_PRIORITY_BACKGROUND`) so Oryon/Cortex-X Prime cores stay asleep, and matches flagship **LTPO 120Hz/144Hz** display refresh rates to the stream FPS.
+### 3. ⚡ Zero-Copy Hardware HEVC / H.264 60 FPS Live Stream (Snapdragon & MediaTek Dimensity Engine)
+- **Scrcpy-Style Hardware MediaCodec Pipeline (Up to 60 FPS)**: Directly connects the active Virtual Display to your device's hardware video encoder (`COLOR_FormatSurface`) and decodes straight onto a hardware-accelerated `TextureView` GPU surface — eliminating CPU Bitmap copying and JPEG compression during live viewing, with automatic 3-tier fallback (**HEVC HW → H.264 HW → Binary JPEG**).
+- **Qualcomm Snapdragon 8-Series VPU & Scheduler Tuning (`8 Gen 2`, `8 Gen 3`, `8s Gen 4`, `8 Elite`, `8 Gen 5`, `8 Elite Gen 5`)**: Prioritizes Qualcomm's dedicated Codec2 Venus VPU (`c2.qti.hevc.*` / `c2.qti.avc.*`), Hardware **HEVC (H.265)** (~35% lower bandwidth & cooler VPU thermals), exact `KEY_OPERATING_RATE` + `VBR` + `0 B-frames` + QTI low-latency decoding, efficiency-core thread pinning (`THREAD_PRIORITY_BACKGROUND`), and flagship **LTPO 120Hz/144Hz** refresh-rate matching.
+- **MediaTek Dimensity VPU & Mali/Immortalis GPU Engine (`Dimensity 7360`, `9200 / 9200+`, `9300 / 9300+`, `9400 / 9400+ / 9400e`, `9500 / 9500s`)**: Prioritizes MediaTek's dedicated Codec2 VPU (`c2.mtk.hevc.*` on `9200–9500` flagships; low-latency `c2.mtk.avc.*` at up to 45 FPS on `Dimensity 7360`), uses `CBR` + `1s I-frame` + `KEY_LATENCY=0` to prevent `c2.mtk` encoder queue congestion, and uses safe `HardwareBuffer.isSupported()` Mali/Immortalis zero-readback `RGBA_8888` idle surfaces to avoid MediaTek AFBC/gralloc stalls.
 - **Android 16 & Android 17 (API 36–37) Ready + Live Thermal HAL Guard**: Uses `VirtualDisplayConfig.setHomeSupported(false)` and `--windowingMode 1` fullscreen enforcement so Android 16/17 Desktop Windowing never shrinks games into floating windows, plus live Thermal HAL monitoring (`❄️ Cool` / `🌡️ Warm` / `🔥 Hot`) that gracefully reduces live stream load under elevated heat.
 - **Native Multi-Touch (< 1ms Latency)**: Injects real Android `MotionEvent` & `KeyEvent` streams directly via in-process `InputManager.injectInputEvent` (up to 10 simultaneous fingers — real-time drag, hold, joystick, and rapid taps).
 - **Auto-Upright Landscape Games + 1-Tap Rotate**: Automatically detects landscape game rotation (e.g., Free Fire MAX), rotates the display upright via hardware GPU `TextureView` matrix transform with pixel-accurate touch mapping, and provides a 1-tap **`⟳ Rotate`** fullscreen landscape mode.
@@ -89,7 +90,8 @@ On modern Android (HyperOS, MIUI, OneUI, ColorOS, Stock Android 12–16), switch
 
 ### 7. 🛡️ Complete No-Root Anti-Kill Stack
 - **One-Tap Shizuku Integration** (full `API_V23` + `V3_SUPPORT` compliance with automatic permission prompt).
-- **Anti-Freeze & Render-Stall Auto-Heal Watchdog**: Monitors process liveness (`/proc/<pid>/cmdline`, `oom_score_adj`), kernel freezer states (`/proc/<pid>/stat` + `wchan`), and live frame heartbeat (`lastRenderedFrameMs`) directly in pure Java — automatically unfreezing or cleanly restarting any stalled/frozen app onto its dedicated `Display #ID`, with full Android 12–17 `cached_apps_freezer`, `SYSTEM_EXEMPT_FROM_POWER_RESTRICTIONS`, `SYSTEM_EXEMPT_FROM_HIBERNATION`, `set-inactive false`, and `app_hibernation` exemptions.
+- **OriginOS (vivo / iQOO) Anti-Kill & Detached Survival**: Runs the UID-2000 daemon in a detached `setsid` session on OriginOS so `com.vivo.pem` / `com.vivo.rms` / `com.vivo.sps` background kills never tear down active virtual displays or crash running games, automatically unfreezes/revives `GuardForegroundService` (`ACTION_REATTACH`), includes a 1-tap **`OriginOS BG ⚙`** Autostart/High-Background-Power shortcut, and strictly respects explicit user Force Stop (`ApplicationExitInfo` + `stopped=true`).
+- **Async Startup & Anti-Freeze Watchdog**: Offloads all per-app `deviceidle` / `appops` / Shizuku whitelisting onto a dedicated background worker so virtual displays launch in under a second, while pure-Java `/proc` liveness, freezer, and render-stall checks keep every game running smoothly.
 - **Adaptive Background Service**: Scales polling down to `8s` (screen on) / `12s` (screen off), suppresses redundant notification updates, and keeps the Wi-Fi low-latency lock and dashboard mini-previews OFF by default for cooler thermals and longer battery life.
 - **Automatic System Exemptions**: `cmd deviceidle whitelist`, `tempwhitelist`, `appops RUN_IN_BACKGROUND / RUN_ANY_IN_BACKGROUND / WAKE_LOCK / START_FOREGROUND / SYSTEM_EXEMPT_* allow`, `am set-standby-bucket active`, and **Android 12+ Phantom Process Killer + Cached App Freezer** mitigation.
 - **Clean Lifecycle & 60s WakeLock Heartbeat Guard**: automatically stops background relaunches when TriGuard is swiped from Recents (35s guard when WakeLock is off; generous 60s tolerance under WakeLock against OEM Doze jitter), with an optional **Detached Daemon** toggle if you want background persistence without the app process.
@@ -114,7 +116,7 @@ flowchart LR
 ## 📲 Quick Start Guide
 
 ### Step 1: Install the APK
-1. Download **`TriGuard-VScreen-v2.8.3.apk`** via [**Direct APK Download**](https://triguard-stats.triguard-09d29c.workers.dev/dl/latest) (or from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest)).
+1. Download **`TriGuard-VScreen-v2.8.5.apk`** via [**Direct APK Download**](https://triguard-stats.triguard-09d29c.workers.dev/dl/latest) (or from [**GitHub Releases**](https://github.com/mahirushinna/TriGuard-VScreen/releases/latest)).
 2. Install on your Android device (Android 8.0 – 17) and select **English** or **Tiếng Việt** on launch.
 
 ### Step 2: Grant Core Permissions (1-Tap Top Chips)
@@ -139,9 +141,9 @@ Official release binaries are hardened against tampering and unauthorized repack
 - **Runtime APK Signature Integrity Guard** (refuses to run if modified and re-signed with an unauthorized key).
 - Signed with **APK Signature Scheme v2 + v3** and 4-byte aligned uncompressed `resources.arsc` for Android 11–16 compatibility.
 
-### Official Verification (`v2.8.3`)
+### Official Verification (`v2.8.5`)
 - **Package Name:** `com.triguard.vscreen`
-- **APK SHA-256:** `7043b1f43acf1e64d76a0cfad6de5454561ad2e56602b9260e28f9ff80499b1a`
+- **APK SHA-256:** `5533a41f40e59c51e5d21597e4787c610927d9de164f2d4687cffd942725f9cf`
 - **Signing Cert SHA-256:** `6c9fb12af6e90a677459645fb533ec3e7156e7177c550bd2c9e252bce33364ff`
 
 ---
